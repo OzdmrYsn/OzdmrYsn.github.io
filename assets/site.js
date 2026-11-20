@@ -23,7 +23,20 @@
       locale: 'tr-TR',
       title: 'Yasin Özdemir — Full Stack Geliştirici',
       desc: 'Yasin Özdemir, full stack geliştirici. islo. (macOS), LeadraCRM (Next.js, Postgres) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.',
-      sections: { me: 'Yasin Özdemir', about: 'Hakkımda', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', more: 'Diğer işler', contact: 'İletişim' },
+      sections: { me: 'Yasin Özdemir', about: 'Hakkımda', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', lexa: 'Lexa Store', more: 'Diğer işler', contact: 'İletişim' },
+      track: 'Sabah Vapuru',
+      musicPlay: 'Müziği çal',
+      musicPause: 'Müziği durdur',
+      musicOn: 'Müzik çalıyor',
+      musicOff: 'Müzik durdu',
+      guard: {
+        idle: 'Platform kod istediğinde “Kod al”a basın.',
+        get: 'Kod al',
+        pending: 'Posta kutusu yoklanıyor…',
+        waiting: 'Kod bekleniyor…',
+        hides: (t) => `Kod ${t} sonra gizlenecek`,
+        cool: (n) => `Yeni kod için ${n} sn`,
+      },
       copy: 'Kopyala',
       copied: 'Kopyalandı',
       copyFail: 'Kopyalanamadı',
@@ -41,7 +54,20 @@
       locale: 'en-US',
       title: 'Yasin Özdemir — Full Stack Developer',
       desc: 'Yasin Özdemir, full stack developer. Maker of islo. (macOS), LeadraCRM (Next.js, Postgres) and Bellek (an AI creative studio).',
-      sections: { me: 'Yasin Özdemir', about: 'About', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', more: 'More work', contact: 'Contact' },
+      sections: { me: 'Yasin Özdemir', about: 'About', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', lexa: 'Lexa Store', more: 'More work', contact: 'Contact' },
+      track: 'Morning Ferry',
+      musicPlay: 'Play music',
+      musicPause: 'Pause music',
+      musicOn: 'Music playing',
+      musicOff: 'Music paused',
+      guard: {
+        idle: 'Press “Get code” when the platform asks for one.',
+        get: 'Get code',
+        pending: 'Polling the mailbox…',
+        waiting: 'Waiting for code…',
+        hides: (t) => `Code hides in ${t}`,
+        cool: (n) => `New code in ${n}s`,
+      },
       copy: 'Copy',
       copied: 'Copied',
       copyFail: 'Could not copy',
@@ -81,7 +107,8 @@
     'lane.ai': 'Tools that bring text, image and video generation into one flow.',
     'about.teach': '<strong>I also teach.</strong> I have taught Python, Django and JavaScript to eight classes. Some of my course notes are public: <a href="https://github.com/OzdmrYsn/Django-Doc" target="_blank" rel="noopener">Django notes</a>.',
     'work.title': 'Selected work',
-    'work.sub': 'Three products, three different stacks.',
+    'work.sub': 'Four products, four different stacks.',
+    'music.sub': 'Music generated in your browser',
     'islo.demoAlt': 'Live preview of the islo. notch cycling through music, timer, calendar and Command Echo modes',
     'mac.file': 'File',
     'mac.edit': 'Edit',
@@ -103,7 +130,7 @@
     'islo.f4': 'Signed auto-updates via Sparkle',
     'islo.site': 'Open site',
     'islo.download': 'Download',
-    'islo.aside': 'The notch at the top of this page is the same idea. Give it a try.',
+    'islo.aside': 'The notch at the top of this page is the same idea: the menu lives there, and so does the music.',
     'leadra.tagline': 'The sales CRM you set up yourself.',
     'leadra.desc': 'For small sales teams. Incoming requests land on one board, you see who is handling what, and reports show where deals get stuck.',
     'leadra.f2': 'Postgres with row-level security',
@@ -125,6 +152,16 @@
     'bellek.desc': 'Introduce your people and brands once. Then call them with @ in chat to produce images, video, copy and social posts.',
     'bellek.f2': 'Your data stays on your machine: SQLite with automatic backups',
     'bellek.f3': 'Four providers: Anthropic, OpenAI, Google, fal',
+    'lexa.tagline': 'The login code reaches the customer the moment they ask.',
+    'lexa.desc': 'A key verification and login-code delivery system for stores that sell shared game accounts. The customer presses “Get code”; the Guard engine reads the code from the mailbox or generates it from the authenticator secret, then pushes it to their screen within seconds.',
+    'lexa.f2': 'Code sources: IMAP, Steam authenticator, TOTP',
+    'lexa.f3': 'Secrets encrypted with AES-256-GCM; codes pushed over SSE',
+    'lexa.f4': '120 backend tests (Vitest, Supertest)',
+    'lexa.link': 'Architecture and screens',
+    'lexa.aside': 'The source lives in a private repo. The public one documents the architecture and screens (in Turkish).',
+    'guard.title': 'Steam Guard code',
+    'guard.live': 'Live connection',
+    'guard.note': 'Preview: codes are random.',
     'more.title': 'More work',
     'more.tarih': 'What happened on this day? Gemini finds it and reads it aloud.',
     'more.trello': 'A project management prototype that runs in the browser.',
@@ -233,17 +270,19 @@
     paintSection();
   }
 
-  function toast(text) {
+  // Çentik kısa süreliğine bir mesaj gösterir, sonra bulunulan bölüme döner.
+  function flash(text, tone, announce) {
     clearTimeout(toastTimer);
     toasting = true;
-    swapLabel(text, 'toast');
-    live.textContent = text;
+    swapLabel(text, tone || section);
+    live.textContent = announce || text;
     toastTimer = setTimeout(() => {
       toasting = false;
       live.textContent = '';
       paintSection();
     }, 1800);
   }
+  const toast = (text) => flash(text, 'toast');
 
   function setOpen(v) {
     if (isOpen === v) return;
@@ -669,6 +708,191 @@
     langHooks.push(() => { if (visible || reduce.matches) start(); });
     if (!('IntersectionObserver' in window) || reduce.matches) showFinal();
     whileVisible(studio, () => { visible = true; start(); }, () => { visible = false; stop(); }, 0.3);
+  })();
+
+  /* ---------- Lexa Store: Guard kodu önizlemesi ---------- */
+  (function guard() {
+    const el = $('#guard');
+    if (!el) return;
+    const cells = $$('.guard__code span', el);
+    const btn = $('#guardBtn');
+    const status = $('#guardStatus');
+    const bar = $('.guard__bar i', el);
+    const ALPHABET = '23456789BCDFGHJKMNPQRTVWXY';
+    const SHOW = 20;   // kodun ekranda kaldığı süre (sn)
+    const COOL = 8;    // yeni istek için bekleme (sn)
+    let state = 'idle', shownLeft = 0, coolLeft = 0, tick = 0, started = false;
+    let timers = [];
+
+    const clock = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+    function paint() {
+      const t = UI[lang].guard;
+      if (state === 'pending') {
+        status.textContent = t.pending;
+        btn.textContent = t.waiting;
+        btn.disabled = true;
+        return;
+      }
+      status.textContent = state === 'shown' ? t.hides(clock(shownLeft)) : t.idle;
+      btn.textContent = coolLeft > 0 ? t.cool(coolLeft) : t.get;
+      btn.disabled = coolLeft > 0;
+    }
+    function clearCells() {
+      cells.forEach((c) => { c.textContent = ''; c.classList.remove('is-on'); });
+    }
+    function resetBar() {
+      bar.style.transition = 'none';
+      bar.style.transform = '';
+    }
+    function hide() {
+      state = 'idle';
+      el.dataset.state = 'idle';
+      clearCells();
+      resetBar();
+    }
+    function deliver() {
+      state = 'shown';
+      el.dataset.state = 'shown';
+      shownLeft = SHOW;
+      coolLeft = COOL;
+      cells.forEach((c, i) => {
+        const ch = ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+        timers.push(setTimeout(() => { c.textContent = ch; c.classList.add('is-on'); }, reduce.matches ? 0 : i * 110));
+      });
+      bar.style.transition = 'none';
+      bar.style.transform = 'scaleX(1)';
+      void bar.offsetWidth;
+      bar.style.transition = `transform ${SHOW}s linear`;
+      bar.style.transform = 'scaleX(0)';
+      paint();
+      clearInterval(tick);
+      tick = setInterval(() => {
+        if (coolLeft > 0) coolLeft--;
+        if (shownLeft > 0 && --shownLeft === 0) hide();
+        if (shownLeft === 0 && coolLeft === 0) clearInterval(tick);
+        paint();
+      }, 1000);
+    }
+    function request() {
+      if (state === 'pending' || coolLeft > 0) return;
+      timers.forEach(clearTimeout);
+      timers = [];
+      clearInterval(tick);
+      shownLeft = 0;
+      state = 'pending';
+      el.dataset.state = 'pending';
+      clearCells();
+      resetBar();
+      paint();
+      timers.push(setTimeout(deliver, reduce.matches ? 300 : 1700));
+    }
+
+    btn.addEventListener('click', request);
+    langHooks.push(paint);
+    paint();
+    // Bölüm ilk görüldüğünde bir kez kendiliğinden çalışır; sonrası ziyaretçide.
+    whileVisible(el, () => {
+      if (started) return;
+      started = true;
+      timers.push(setTimeout(request, 800));
+    }, () => {}, 0.5);
+  })();
+
+  /* ---------- Müzik: çentikten çal/durdur ----------
+     Ses assets/music.js içinde tarayıcıda sentezlenir. Kendiliğinden başlamaz;
+     çubuklar yalnızca müzik çalarken ve gerçek sese göre hareket eder. */
+  (function music() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const buttons = [$('#musicToggle'), $('#musicRow')].filter(Boolean);
+    const bars = $$('.eq').map((e) => $$('i', e));
+    if (!AC || !window.YOMusic) {
+      buttons.forEach((b) => { b.hidden = true; });
+      return;
+    }
+
+    const REST = [0.28, 0.28, 0.28, 0.28];
+    // Dört frekans bandı (bas → tiz) ve her birinin beklenen dB aralığı. Aralık çalarken
+    // kendini ayarlar; böylece çubuklar her cihazda sesin iniş çıkışını gösterir.
+    const BANDS = [[0, 1], [1, 2], [2, 4], [4, 8]];
+    const RANGE = [[-46, -24], [-40, -26], [-45, -33], [-60, -45]].map(([lo, hi]) => ({ lo, hi }));
+    let ctx = null, engine = null, master = null, analyser = null, bins = null;
+    let playing = false, feed = 0, raf = 0, suspendTimer = 0;
+
+    function setBars(values) {
+      bars.forEach((set) => set.forEach((el, i) => el.style.setProperty('--v', values[i % 4].toFixed(3))));
+    }
+    function paint() {
+      const t = UI[lang];
+      const name = `${playing ? t.musicPause : t.musicPlay}: ${t.track}`;
+      buttons.forEach((b) => {
+        b.setAttribute('aria-label', name);
+        b.setAttribute('aria-pressed', String(playing));
+      });
+    }
+    function draw() {
+      analyser.getFloatFrequencyData(bins);
+      setBars(BANDS.map(([from, to], i) => {
+        const r = RANGE[i];
+        let db = 0;
+        for (let j = from; j < to; j++) db += bins[j];
+        db /= to - from;
+        if (!Number.isFinite(db)) db = r.lo;
+        r.hi = Math.max(r.hi - 0.03, db);
+        r.lo = Math.min(r.lo + 0.03, db);
+        const level = (db - r.lo) / Math.max(8, r.hi - r.lo);
+        return 0.2 + 0.8 * Math.min(1, Math.max(0, level));
+      }));
+      raf = playing ? requestAnimationFrame(draw) : 0;
+    }
+    function build() {
+      ctx = new AC();
+      engine = window.YOMusic.create(ctx);
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.72;
+      bins = new Float32Array(analyser.frequencyBinCount);
+      master = ctx.createGain();
+      master.gain.value = 0;
+      engine.output.connect(analyser);
+      analyser.connect(master);
+      master.connect(ctx.destination);
+      engine.reset(ctx.currentTime + 0.12);
+    }
+    async function play() {
+      if (!ctx) build();
+      clearTimeout(suspendTimer);
+      try { await ctx.resume(); } catch (e) { return; }
+      playing = true;
+      root.dataset.playing = 'true';
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(0.85, ctx.currentTime, 0.35);
+      const pump = () => engine.schedule(ctx.currentTime, ctx.currentTime + 1.5);
+      pump();
+      clearInterval(feed);
+      feed = setInterval(pump, 250);
+      if (reduce.matches) setBars([0.6, 0.9, 0.5, 0.75]);
+      else if (!raf) raf = requestAnimationFrame(draw);
+      paint();
+      flash(UI[lang].track, section, UI[lang].musicOn);
+    }
+    function pause() {
+      playing = false;
+      root.dataset.playing = 'false';
+      clearInterval(feed);
+      cancelAnimationFrame(raf);
+      raf = 0;
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(0, ctx.currentTime, 0.07);
+      suspendTimer = setTimeout(() => { if (!playing) ctx.suspend(); }, 450);
+      setBars(REST);
+      paint();
+      live.textContent = UI[lang].musicOff;
+    }
+
+    buttons.forEach((b) => b.addEventListener('click', () => (playing ? pause() : play())));
+    langHooks.push(paint);
+    paint();
   })();
 
   /* ---------- İletişim: e-postayı kopyala ---------- */

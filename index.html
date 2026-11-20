@@ -32,6 +32,7 @@
       } catch (e) {}
     })();
   </script>
+  <script src="assets/music.js" defer></script>
   <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -40,14 +41,19 @@
   <!-- Çentik: sayfanın gezinmesi. islo.'nun fikrini sayfanın kendisine taşır. -->
   <header class="notch" id="notch" data-open="false" data-tone="me">
     <div class="notch__body">
-      <button class="notch__bar" id="notchBar" type="button" aria-expanded="false" aria-controls="notchPanel">
-        <span class="notch__bar-in" id="notchBarIn">
-          <span class="notch__glyph" aria-hidden="true"><img src="assets/img/yasin.jpg" alt="" width="22" height="22"></span>
-          <span class="notch__label" id="notchLabel">Yasin Özdemir</span>
-          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        </span>
-        <span class="visually-hidden" data-i18n="notch.toggle">Menüyü aç ya da kapat</span>
-      </button>
+      <div class="notch__bar">
+        <div class="notch__bar-in" id="notchBarIn">
+          <button class="notch__toggle" id="notchBar" type="button" aria-expanded="false" aria-controls="notchPanel">
+            <span class="notch__glyph" aria-hidden="true"><img src="assets/img/yasin.jpg" alt="" width="22" height="22"></span>
+            <span class="notch__label" id="notchLabel">Yasin Özdemir</span>
+            <span class="visually-hidden" data-i18n="notch.toggle">Menüyü aç ya da kapat</span>
+          </button>
+          <button class="notch__play" id="musicToggle" type="button" aria-pressed="false" aria-label="Müziği çal: Sabah Vapuru">
+            <svg class="notch__play-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
       <div class="notch__panel" id="notchPanel" inert>
         <div class="notch__panel-in">
           <nav aria-label="Bölümler" data-i18n-attr="aria-label:notch.navLabel">
@@ -56,10 +62,19 @@
               <li><a href="#islo"><i style="--c: #458cff"></i><span>islo.</span></a></li>
               <li><a href="#leadracrm"><i style="--c: #ffd465"></i><span>LeadraCRM</span></a></li>
               <li><a href="#bellek"><i style="--c: #ff8a3d"></i><span>Bellek</span></a></li>
+              <li><a href="#lexa"><i style="--c: #4ade80"></i><span>Lexa Store</span></a></li>
               <li><a href="#diger"><i style="--c: #b9c0bd"></i><span data-i18n="nav.more">Diğer işler</span></a></li>
               <li><a href="#iletisim"><i style="--c: #ffffff"></i><span data-i18n="nav.contact">İletişim</span></a></li>
             </ul>
           </nav>
+          <button class="notch__music" id="musicRow" type="button" aria-pressed="false" aria-label="Müziği çal: Sabah Vapuru">
+            <span class="notch__music-btn" aria-hidden="true">
+              <svg class="is-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <svg class="is-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+            </span>
+            <span class="notch__music-meta"><b data-i18n="demo.track">Sabah Vapuru</b><small data-i18n="music.sub">Tarayıcıda üretilen müzik</small></span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
           <a class="notch__now" href="https://github.com/OzdmrYsn/islo/releases/latest" target="_blank" rel="noopener">
             <span class="ping" aria-hidden="true"></span>
             <span id="notchNow">islo. 2.6.2 yayında</span>
@@ -155,7 +170,7 @@
     <!-- İşler -->
     <div class="work-head" id="isler">
       <h2 data-reveal data-i18n="work.title">Seçili işler</h2>
-      <p data-reveal style="--i:1" data-i18n="work.sub">Üç ürün, üç farklı yığın.</p>
+      <p data-reveal style="--i:1" data-i18n="work.sub">Dört ürün, dört farklı yığın.</p>
     </div>
 
     <!-- islo. -->
@@ -173,7 +188,8 @@
               <span data-i18n="demo.artist">Örnek Sanatçı</span>
               <div class="dn__ctrl">
                 <svg viewBox="0 0 24 24"><path d="M11.5 6v12L3 12zm9 0v12L12 12z"/></svg>
-                <svg viewBox="0 0 24 24" class="is-main"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+                <svg viewBox="0 0 24 24" class="is-main is-pause"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+                <svg viewBox="0 0 24 24" class="is-main is-play"><path d="M7 4.5v15l12.5-7.5z"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M12.5 6v12L21 12zm-9 0v12L12 12z"/></svg>
               </div>
             </div>
@@ -222,7 +238,7 @@
             <a class="pill" href="https://github.com/OzdmrYsn/islo/releases/latest" target="_blank" rel="noopener" data-i18n="islo.download">İndir</a>
             <a class="pill" href="https://github.com/OzdmrYsn/islo" target="_blank" rel="noopener">GitHub</a>
           </div>
-          <p class="aside" data-i18n="islo.aside">Bu sayfanın tepesindeki çentik de aynı fikir. Bir deneyin.</p>
+          <p class="aside" data-i18n="islo.aside">Bu sayfanın tepesindeki çentik de aynı fikir: menü orada, müzik de.</p>
         </div>
       </div>
     </section>
@@ -296,6 +312,43 @@
           </ul>
           <div class="room__links">
             <a class="pill pill--solid" href="https://github.com/OzdmrYsn/bellek" target="_blank" rel="noopener"><span>GitHub</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lexa Store -->
+    <section class="room room--lexa" id="lexa" data-section="lexa" data-reveal="room">
+      <div class="room__grid room__grid--lexa">
+        <div class="room__copy">
+          <h3>Lexa Store</h3>
+          <p class="tagline" data-i18n="lexa.tagline">Giriş kodu, müşteri istediği anda ekranında.</p>
+          <p data-i18n="lexa.desc">Paylaşımlı oyun hesabı satan mağazalar için anahtar doğrulama ve giriş kodu teslim sistemi. Müşteri “Kod al”a basar; Guard motoru kodu posta kutusundan okur ya da doğrulayıcı sırrından üretir ve saniyeler içinde ekrana iter.</p>
+          <ul class="facts">
+            <li>React 19, Express 5, MongoDB, TypeScript</li>
+            <li data-i18n="lexa.f2">Kod kaynakları: IMAP, Steam doğrulayıcı, TOTP</li>
+            <li data-i18n="lexa.f3">Sırlar AES-256-GCM ile şifreli, kod SSE ile iletilir</li>
+            <li data-i18n="lexa.f4">120 arka uç testi (Vitest, Supertest)</li>
+          </ul>
+          <div class="room__links">
+            <a class="pill pill--solid" href="https://github.com/OzdmrYsn/otp-guard-management" target="_blank" rel="noopener"><span data-i18n="lexa.link">Mimari ve ekranlar</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+          </div>
+          <p class="aside" data-i18n="lexa.aside">Kaynak kodu özel depoda. Açık depo mimariyi ve ekranları anlatır.</p>
+        </div>
+        <div class="guard" id="guard" data-state="idle">
+          <div class="guard__head">
+            <span class="guard__title">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 8.1 7 9.3 4.1-1.2 7-5 7-9.3V5.8z"/><path d="m9.2 12 2 2 3.7-4"/></svg>
+              <span data-i18n="guard.title">Steam Guard kodu</span>
+            </span>
+            <span class="guard__live"><span class="ping" aria-hidden="true"></span><span data-i18n="guard.live">Canlı bağlantı</span></span>
+          </div>
+          <div class="guard__body">
+            <div class="guard__code" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="guard__bar" aria-hidden="true"><i></i></div>
+            <p class="guard__status" id="guardStatus" aria-live="polite">Platform kod istediğinde “Kod al”a basın.</p>
+            <button class="guard__btn" id="guardBtn" type="button">Kod al</button>
+            <p class="guard__note" data-i18n="guard.note">Önizleme: kodlar rastgele üretilir.</p>
           </div>
         </div>
       </div>
