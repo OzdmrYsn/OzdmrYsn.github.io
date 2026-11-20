@@ -62,7 +62,7 @@
               <li><a href="#islo"><i style="--c: #458cff"></i><span>islo.</span></a></li>
               <li><a href="#leadracrm"><i style="--c: #ffd465"></i><span>LeadraCRM</span></a></li>
               <li><a href="#bellek"><i style="--c: #ff8a3d"></i><span>Bellek</span></a></li>
-              <li><a href="#lexa"><i style="--c: #4ade80"></i><span>Lexa Store</span></a></li>
+              <li><a href="#guard-management"><i style="--c: #4ade80"></i><span>Guard Management</span></a></li>
               <li><a href="#diger"><i style="--c: #b9c0bd"></i><span data-i18n="nav.more">Diğer işler</span></a></li>
               <li><a href="#iletisim"><i style="--c: #ffffff"></i><span data-i18n="nav.contact">İletişim</span></a></li>
             </ul>
@@ -317,23 +317,23 @@
       </div>
     </section>
 
-    <!-- Lexa Store -->
-    <section class="room room--lexa" id="lexa" data-section="lexa" data-reveal="room">
-      <div class="room__grid room__grid--lexa">
+    <!-- Guard Management -->
+    <section class="room room--guard" id="guard-management" data-section="guard" data-reveal="room">
+      <div class="room__grid room__grid--guard">
         <div class="room__copy">
-          <h3>Lexa Store</h3>
-          <p class="tagline" data-i18n="lexa.tagline">Giriş kodu, müşteri istediği anda ekranında.</p>
-          <p data-i18n="lexa.desc">Paylaşımlı oyun hesabı satan mağazalar için anahtar doğrulama ve giriş kodu teslim sistemi. Müşteri “Kod al”a basar; Guard motoru kodu posta kutusundan okur ya da doğrulayıcı sırrından üretir ve saniyeler içinde ekrana iter.</p>
+          <h3>Guard Management</h3>
+          <p class="tagline" data-i18n="gm.tagline">Giriş kodu, müşteri istediği anda ekranında.</p>
+          <p data-i18n="gm.desc">Paylaşımlı oyun hesabı satan mağazalar için anahtar doğrulama ve giriş kodu teslim sistemi. Müşteri “Kod al”a basar; Guard motoru kodu posta kutusundan okur ya da doğrulayıcı sırrından üretir ve saniyeler içinde ekrana iter.</p>
           <ul class="facts">
             <li>React 19, Express 5, MongoDB, TypeScript</li>
-            <li data-i18n="lexa.f2">Kod kaynakları: IMAP, Steam doğrulayıcı, TOTP</li>
-            <li data-i18n="lexa.f3">Sırlar AES-256-GCM ile şifreli, kod SSE ile iletilir</li>
-            <li data-i18n="lexa.f4">120 arka uç testi (Vitest, Supertest)</li>
+            <li data-i18n="gm.f2">Kod kaynakları: IMAP, Steam doğrulayıcı, TOTP</li>
+            <li data-i18n="gm.f3">Sırlar AES-256-GCM ile şifreli, kod SSE ile iletilir</li>
+            <li data-i18n="gm.f4">120 arka uç testi (Vitest, Supertest)</li>
           </ul>
           <div class="room__links">
-            <a class="pill pill--solid" href="https://github.com/OzdmrYsn/otp-guard-management" target="_blank" rel="noopener"><span data-i18n="lexa.link">Mimari ve ekranlar</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+            <a class="pill pill--solid" href="https://github.com/OzdmrYsn/otp-guard-management" target="_blank" rel="noopener"><span data-i18n="gm.link">Mimari ve ekranlar</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
           </div>
-          <p class="aside" data-i18n="lexa.aside">Kaynak kodu özel depoda. Açık depo mimariyi ve ekranları anlatır.</p>
+          <p class="aside" data-i18n="gm.aside">Kaynak kodu özel depoda. Açık depo mimariyi ve ekranları anlatır.</p>
         </div>
         <div class="guard" id="guard" data-state="idle">
           <div class="guard__head">

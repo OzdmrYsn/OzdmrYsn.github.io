@@ -23,7 +23,7 @@
       locale: 'tr-TR',
       title: 'Yasin Özdemir — Full Stack Geliştirici',
       desc: 'Yasin Özdemir, full stack geliştirici. islo. (macOS), LeadraCRM (Next.js, Postgres) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.',
-      sections: { me: 'Yasin Özdemir', about: 'Hakkımda', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', lexa: 'Lexa Store', more: 'Diğer işler', contact: 'İletişim' },
+      sections: { me: 'Yasin Özdemir', about: 'Hakkımda', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', more: 'Diğer işler', contact: 'İletişim' },
       track: 'Sabah Vapuru',
       musicPlay: 'Müziği çal',
       musicPause: 'Müziği durdur',
@@ -54,7 +54,7 @@
       locale: 'en-US',
       title: 'Yasin Özdemir — Full Stack Developer',
       desc: 'Yasin Özdemir, full stack developer. Maker of islo. (macOS), LeadraCRM (Next.js, Postgres) and Bellek (an AI creative studio).',
-      sections: { me: 'Yasin Özdemir', about: 'About', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', lexa: 'Lexa Store', more: 'More work', contact: 'Contact' },
+      sections: { me: 'Yasin Özdemir', about: 'About', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', more: 'More work', contact: 'Contact' },
       track: 'Morning Ferry',
       musicPlay: 'Play music',
       musicPause: 'Pause music',
@@ -152,13 +152,13 @@
     'bellek.desc': 'Introduce your people and brands once. Then call them with @ in chat to produce images, video, copy and social posts.',
     'bellek.f2': 'Your data stays on your machine: SQLite with automatic backups',
     'bellek.f3': 'Four providers: Anthropic, OpenAI, Google, fal',
-    'lexa.tagline': 'The login code reaches the customer the moment they ask.',
-    'lexa.desc': 'A key verification and login-code delivery system for stores that sell shared game accounts. The customer presses “Get code”; the Guard engine reads the code from the mailbox or generates it from the authenticator secret, then pushes it to their screen within seconds.',
-    'lexa.f2': 'Code sources: IMAP, Steam authenticator, TOTP',
-    'lexa.f3': 'Secrets encrypted with AES-256-GCM; codes pushed over SSE',
-    'lexa.f4': '120 backend tests (Vitest, Supertest)',
-    'lexa.link': 'Architecture and screens',
-    'lexa.aside': 'The source lives in a private repo. The public one documents the architecture and screens (in Turkish).',
+    'gm.tagline': 'The login code reaches the customer the moment they ask.',
+    'gm.desc': 'A key verification and login-code delivery system for stores that sell shared game accounts. The customer presses “Get code”; the Guard engine reads the code from the mailbox or generates it from the authenticator secret, then pushes it to their screen within seconds.',
+    'gm.f2': 'Code sources: IMAP, Steam authenticator, TOTP',
+    'gm.f3': 'Secrets encrypted with AES-256-GCM; codes pushed over SSE',
+    'gm.f4': '120 backend tests (Vitest, Supertest)',
+    'gm.link': 'Architecture and screens',
+    'gm.aside': 'The source lives in a private repo. The public one documents the architecture and screens (in Turkish).',
     'guard.title': 'Steam Guard code',
     'guard.live': 'Live connection',
     'guard.note': 'Preview: codes are random.',
@@ -710,7 +710,7 @@
     whileVisible(studio, () => { visible = true; start(); }, () => { visible = false; stop(); }, 0.3);
   })();
 
-  /* ---------- Lexa Store: Guard kodu önizlemesi ---------- */
+  /* ---------- Guard Management: Guard kodu önizlemesi ---------- */
   (function guard() {
     const el = $('#guard');
     if (!el) return;
