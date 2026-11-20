@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yasin Özdemir — Full Stack Geliştirici</title>
+  <meta name="description" content="Yasin Özdemir, full stack geliştirici. islo. (macOS), LeadraCRM (Next.js, Postgres) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.">
+  <meta name="author" content="Yasin Özdemir">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://ozdmrysn.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Yasin Özdemir — Full Stack Geliştirici">
+  <meta property="og:description" content="Fikirleri çalışan ürünlere çeviriyorum: islo., LeadraCRM, Bellek.">
+  <meta property="og:url" content="https://ozdmrysn.github.io/">
+  <meta property="og:image" content="https://ozdmrysn.github.io/assets/img/yasin.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('yo-theme');
+        if (t === 'light' || t === 'dark') d.dataset.theme = t;
+        var l = localStorage.getItem('yo-lang') || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+        if (l === 'en') { d.classList.add('i18n-pending'); setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500); }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#icerik" data-i18n="skip">İçeriğe geç</a>
+
+  <!-- Çentik: sayfanın gezinmesi. islo.'nun fikrini sayfanın kendisine taşır. -->
+  <header class="notch" id="notch" data-open="false" data-tone="me">
+    <div class="notch__body">
+      <button class="notch__bar" id="notchBar" type="button" aria-expanded="false" aria-controls="notchPanel">
+        <span class="notch__bar-in" id="notchBarIn">
+          <span class="notch__glyph" aria-hidden="true"><img src="assets/img/yasin.jpg" alt="" width="22" height="22"></span>
+          <span class="notch__label" id="notchLabel">Yasin Özdemir</span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </span>
+        <span class="visually-hidden" data-i18n="notch.toggle">Menüyü aç ya da kapat</span>
+      </button>
+      <div class="notch__panel" id="notchPanel" inert>
+        <div class="notch__panel-in">
+          <nav aria-label="Bölümler" data-i18n-attr="aria-label:notch.navLabel">
+            <ul class="notch__links">
+              <li><a href="#hakkimda"><i style="--c: var(--accent-on-black)"></i><span data-i18n="nav.about">Hakkımda</span></a></li>
+              <li><a href="#islo"><i style="--c: #458cff"></i><span>islo.</span></a></li>
+              <li><a href="#leadracrm"><i style="--c: #ffd465"></i><span>LeadraCRM</span></a></li>
+              <li><a href="#bellek"><i style="--c: #ff8a3d"></i><span>Bellek</span></a></li>
+              <li><a href="#diger"><i style="--c: #b9c0bd"></i><span data-i18n="nav.more">Diğer işler</span></a></li>
+              <li><a href="#iletisim"><i style="--c: #ffffff"></i><span data-i18n="nav.contact">İletişim</span></a></li>
+            </ul>
+          </nav>
+          <a class="notch__now" href="https://github.com/OzdmrYsn/islo/releases/latest" target="_blank" rel="noopener">
+            <span class="ping" aria-hidden="true"></span>
+            <span id="notchNow">islo. 2.6.2 yayında</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+          </a>
+          <div class="notch__tools">
+            <div class="seg" role="group" aria-label="Dil" data-i18n-attr="aria-label:notch.langLabel">
+              <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+              <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+            <button class="tool" type="button" id="themeToggle">
+              <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+              <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+              <span id="themeLabel">Koyu tema</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <span class="notch__progress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main id="icerik">
+
+    <!-- Giriş -->
+    <section class="hero" id="ust" data-section="me">
+      <canvas class="hero__dots" id="dots" aria-hidden="true"></canvas>
+      <div class="hero__grid">
+        <div class="hero__text">
+          <p class="kicker" data-i18n="hero.kicker">// full stack geliştirici</p>
+          <h1 class="name">
+            <span class="name__line"><span>Yasin</span></span>
+            <span class="name__line"><span>Özdemir</span></span>
+          </h1>
+          <p class="hero__lead" data-i18n="hero.lead">Fikirleri çalışan ürünlere çeviriyorum: MacBook çentiğinde yaşayan bir uygulama, satış ekipleri için bir CRM, hafızası olan bir yaratıcı stüdyo.</p>
+          <div class="hero__cta">
+            <a class="btn" href="#isler">
+              <span data-i18n="hero.cta1">İşlere bak</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a class="link" href="mailto:yasinkurumsal@gmail.com" data-i18n="hero.cta2">Bana yaz</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img src="assets/img/yasin.jpg" width="460" height="460" alt="Yasin Özdemir, ağaçların önünde ayakta duruyor" data-i18n-attr="alt:hero.photoAlt" fetchpriority="high">
+          <figcaption class="status"><span class="ping" aria-hidden="true"></span><span data-i18n="hero.status">Yeni projelere açık</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Hakkımda -->
+    <section class="about" id="hakkimda" data-section="about">
+      <div class="about__grid">
+        <div class="about__intro">
+          <h2 data-reveal data-i18n="about.title">Ne yaparım</h2>
+          <p data-reveal style="--i:1" data-i18n="about.p1">Django ve JavaScript ile başladım. Bugün işin gerektirdiği araçla çalışıyorum: tarayıcı için Next.js, sunucu için Django ya da Express, Mac için Swift.</p>
+          <p data-reveal style="--i:2" data-i18n="about.p2">Önce veri modelini ve API'yi kurarım, arayüz onun üstüne oturur. Bir işi bitmiş saymam için testi, sürümü ve belgesi olmalı.</p>
+        </div>
+        <ul class="lanes">
+          <li class="lane" data-reveal="lane">
+            <h3 class="lane__name">Web</h3>
+            <div class="lane__body">
+              <p class="mono">Next.js · React · TypeScript · Tailwind</p>
+              <p data-i18n="lane.web">Pano, form, rapor. Hızlı açılan, klavyeyle de kullanılan arayüzler.</p>
+            </div>
+          </li>
+          <li class="lane" data-reveal="lane" style="--i:1">
+            <h3 class="lane__name">Backend</h3>
+            <div class="lane__body">
+              <p class="mono">Django · Express · Postgres · REST</p>
+              <p data-i18n="lane.backend">Veri modeli, yetkilendirme, satır düzeyi güvenlik, her uçta doğrulama.</p>
+            </div>
+          </li>
+          <li class="lane" data-reveal="lane" style="--i:2">
+            <h3 class="lane__name">macOS</h3>
+            <div class="lane__body">
+              <p class="mono">Swift · SwiftUI · AppKit · Sparkle</p>
+              <p data-i18n="lane.macos">Sistemle bütünleşen, imzalı güncellenen yerel uygulamalar.</p>
+            </div>
+          </li>
+          <li class="lane" data-reveal="lane" style="--i:3">
+            <h3 class="lane__name" data-i18n="lane.aiName">Yapay zekâ</h3>
+            <div class="lane__body">
+              <p class="mono">Anthropic · OpenAI · Google · fal</p>
+              <p data-i18n="lane.ai">Metin, görsel ve video üretimini tek akışta toplayan araçlar.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <p class="teach" data-reveal data-i18n="about.teach"><strong>Öğretiyorum da.</strong> Sekiz sınıfa Python, Django ve JavaScript anlattım. Ders notlarımın bir kısmı açık: <a href="https://github.com/OzdmrYsn/Django-Doc" target="_blank" rel="noopener">Django dökümanı</a>.</p>
+    </section>
+
+    <!-- İşler -->
+    <div class="work-head" id="isler">
+      <h2 data-reveal data-i18n="work.title">Seçili işler</h2>
+      <p data-reveal style="--i:1" data-i18n="work.sub">Üç ürün, üç farklı yığın.</p>
+    </div>
+
+    <!-- islo. -->
+    <section class="room room--islo" id="islo" data-section="islo" data-reveal="room">
+      <div class="mac" id="isloDemo" role="img" aria-label="islo. çentiğinin müzik, zamanlayıcı, takvim ve Command Echo kiplerini gösteren canlı önizleme" data-i18n-attr="aria-label:islo.demoAlt">
+        <div class="mac__bar" aria-hidden="true">
+          <span class="mac__menu"><b>islo.</b><span data-i18n="mac.file">Dosya</span><span data-i18n="mac.edit">Düzen</span><span data-i18n="mac.view">Görünüm</span></span>
+          <span class="mac__clock" id="macClock">Cum 14:32</span>
+        </div>
+        <div class="dn" id="dn" data-mode="idle" aria-hidden="true">
+          <div class="dn__view dn__music" data-view="music">
+            <span class="dn__art"></span>
+            <div class="dn__meta">
+              <strong data-i18n="demo.track">Sabah Vapuru</strong>
+              <span data-i18n="demo.artist">Örnek Sanatçı</span>
+              <div class="dn__ctrl">
+                <svg viewBox="0 0 24 24"><path d="M11.5 6v12L3 12zm9 0v12L12 12z"/></svg>
+                <svg viewBox="0 0 24 24" class="is-main"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12.5 6v12L21 12zm-9 0v12L12 12z"/></svg>
+              </div>
+            </div>
+            <span class="eq eq--lg"><i></i><i></i><i></i><i></i></span>
+            <div class="dn__time"><span>1:12</span><span class="dn__track"><i></i></span><span>-2:35</span></div>
+          </div>
+          <div class="dn__view dn__timer" data-view="timer">
+            <span class="dn__side"><svg viewBox="0 0 24 24" class="ring"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5" class="ring__run"/></svg><span data-i18n="demo.focus">Odak</span></span>
+            <span class="dn__side dn__num" id="dnTimer">24:59</span>
+          </div>
+          <div class="dn__view dn__cal" data-view="calendar">
+            <span class="dn__date"><small id="dnMonth">KAS</small><b id="dnDay">20</b></span>
+            <span class="dn__calmeta"><strong data-i18n="demo.meeting">Tasarım toplantısı</strong><span data-i18n="demo.soon">5 dk sonra</span></span>
+            <span class="dn__join" data-i18n="demo.join">Katıl</span>
+          </div>
+          <div class="dn__view dn__echo" data-view="echo">
+            <span class="dn__side"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path class="wave" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span>
+            <span class="dn__side"><span class="dn__level"><i></i></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modes" role="group" aria-label="Önizleme kipi" data-i18n-attr="aria-label:islo.modesLabel">
+        <button type="button" data-mode="music" aria-pressed="false" data-i18n="mode.music">Müzik</button>
+        <button type="button" data-mode="timer" aria-pressed="false" data-i18n="mode.timer">Zamanlayıcı</button>
+        <button type="button" data-mode="calendar" aria-pressed="false" data-i18n="mode.calendar">Takvim</button>
+        <button type="button" data-mode="echo" aria-pressed="false">Command Echo</button>
+      </div>
+
+      <div class="room__grid room__grid--islo">
+        <div class="room__title">
+          <img class="app-icon" src="assets/img/islo-icon.png" width="256" height="256" alt="" loading="lazy">
+          <h3>islo.</h3>
+          <p class="tagline" data-i18n="islo.tagline">Çentiğin artık bir işi var.</p>
+        </div>
+        <div class="room__copy">
+          <p data-i18n="islo.desc">MacBook'un kamera çentiğini müzik kontrollerine, zamanlayıcıya, takvime ve dosya rafına çeviren macOS uygulaması. Çentiği olmayan ekranlarda kendi çentiğini çizer.</p>
+          <ul class="facts">
+            <li>Swift, SwiftUI + AppKit</li>
+            <li data-i18n="islo.f2"><b data-islo-count>29</b> sürüm, sonuncusu <b data-islo-latest>2.6.2</b></li>
+            <li data-i18n="islo.f3">macOS 13+, Apple Silicon ve Intel</li>
+            <li data-i18n="islo.f4">Sparkle ile imzalı otomatik güncelleme</li>
+          </ul>
+          <div class="room__links">
+            <a class="pill pill--solid" href="https://ozdmrysn.github.io/islo/"><span data-i18n="islo.site">Siteyi aç</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+            <a class="pill" href="https://github.com/OzdmrYsn/islo/releases/latest" target="_blank" rel="noopener" data-i18n="islo.download">İndir</a>
+            <a class="pill" href="https://github.com/OzdmrYsn/islo" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <p class="aside" data-i18n="islo.aside">Bu sayfanın tepesindeki çentik de aynı fikir. Bir deneyin.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LeadraCRM -->
+    <section class="room room--leadra" id="leadracrm" data-section="leadra" data-reveal="room">
+      <div class="room__grid room__grid--leadra">
+        <div class="room__copy">
+          <h3>LeadraCRM</h3>
+          <p class="tagline" data-i18n="leadra.tagline">Kendi başınıza kurduğunuz satış CRM'i.</p>
+          <p data-i18n="leadra.desc">Küçük satış ekipleri için. Gelen talepler tek panoda toplanır, kimin neyle ilgilendiği görünür, hangi işin nerede takıldığı raporlanır.</p>
+          <ul class="facts">
+            <li>Next.js 16, React 19, TypeScript</li>
+            <li data-i18n="leadra.f2">Postgres ve satır düzeyi güvenlik</li>
+            <li data-i18n="leadra.f3">279 uçtan uca test (Playwright, axe)</li>
+            <li data-i18n="leadra.f4">Erken sürüm: yerelde uçtan uca çalışıyor</li>
+          </ul>
+          <div class="room__links">
+            <a class="pill pill--solid" href="https://github.com/OzdmrYsn/leadracrm" target="_blank" rel="noopener"><span>GitHub</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+          </div>
+        </div>
+        <div class="shots" id="shots">
+          <div class="modes modes--leadra" role="group" aria-label="Ekran görüntüsü" data-i18n-attr="aria-label:leadra.shotsLabel">
+            <button type="button" data-shot="pano" aria-pressed="true" data-i18n="shot.board">Pano</button>
+            <button type="button" data-shot="bugun" aria-pressed="false" data-i18n="shot.today">Bugün</button>
+            <button type="button" data-shot="raporlar" aria-pressed="false" data-i18n="shot.reports">Raporlar</button>
+          </div>
+          <div class="shots__stage">
+            <div class="shots__frame" id="shotsFrame">
+              <img class="is-active" data-shot="pano" src="assets/img/leadra-pano.png" width="1440" height="900" loading="lazy" alt="LeadraCRM satış panosu: aşama sütunları ve lead kartları" data-i18n-attr="alt:leadra.alt1">
+              <img data-shot="bugun" src="assets/img/leadra-bugun.png" width="1440" height="900" loading="lazy" alt="LeadraCRM Bugün ekranı: günün özeti, satış hattı ve görevler" data-i18n-attr="alt:leadra.alt2">
+              <img data-shot="raporlar" src="assets/img/leadra-raporlar.png" width="1440" height="900" loading="lazy" alt="LeadraCRM raporlar ekranı: lead sayıları ve kazanma oranı" data-i18n-attr="alt:leadra.alt3">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- Bellek -->
+    <section class="room room--bellek" id="bellek" data-section="bellek" data-reveal="room">
+      <div class="room__grid room__grid--bellek">
+        <div class="studio" id="studio" role="img" aria-label="Bellek önizlemesi: @ ile çağrılan kişi ve markalarla görsel, video ve metin üretimi" data-i18n-attr="aria-label:bellek.demoAlt">
+          <div class="studio__tiles" aria-hidden="true">
+            <div class="tile tile--image" data-tile="0">
+              <div class="tile__art"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><b>acme</b></div>
+              <span class="tile__tag" data-i18n="tile.image">görsel · 4:5</span>
+            </div>
+            <div class="tile tile--video" data-tile="1">
+              <div class="tile__art"><span class="play"></span><span class="scrub"><i></i></span></div>
+              <span class="tile__tag" data-i18n="tile.video">video · 9 sn</span>
+            </div>
+            <div class="tile tile--text" data-tile="2">
+              <div class="tile__art"><p data-i18n="tile.copy">Yeni sezon, aynı özen. Bahar koleksiyonu 4 Nisan'da kapınızda.</p><span class="lines"><i></i><i></i></span></div>
+              <span class="tile__tag" data-i18n="tile.text">gönderi metni</span>
+            </div>
+          </div>
+          <div class="prompt" aria-hidden="true">
+            <span class="prompt__body"><span id="promptText"></span><span class="caret"></span></span>
+            <span class="prompt__send" id="promptSend"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+          </div>
+        </div>
+        <div class="room__copy">
+          <h3>Bellek</h3>
+          <p class="tagline" data-i18n="bellek.tagline">Hafızası olan yaratıcı stüdyo.</p>
+          <p data-i18n="bellek.desc">Kişilerinizi ve markalarınızı bir kez tanıtırsınız. Sonra sohbette @ ile çağırıp görsel, video, metin ve sosyal medya gönderisi üretirsiniz.</p>
+          <ul class="facts">
+            <li>React, Vite, Express, TypeScript</li>
+            <li data-i18n="bellek.f2">Veri kendi bilgisayarınızda: SQLite ve otomatik yedek</li>
+            <li data-i18n="bellek.f3">Dört sağlayıcı: Anthropic, OpenAI, Google, fal</li>
+          </ul>
+          <div class="room__links">
+            <a class="pill pill--solid" href="https://github.com/OzdmrYsn/bellek" target="_blank" rel="noopener"><span>GitHub</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diğer işler -->
+    <section class="more" id="diger" data-section="more">
+      <h2 data-reveal data-i18n="more.title">Diğer işler</h2>
+      <ul class="rows">
+        <li data-reveal="lane">
+          <a href="https://github.com/OzdmrYsn/Tarih-Ka-ifi" target="_blank" rel="noopener">
+            <span class="rows__name">Tarih Kâşifi</span>
+            <span class="rows__desc" data-i18n="more.tarih">Tarihte bugün ne oldu? Gemini bulur, sesli okur.</span>
+            <span class="rows__meta mono">React · Gemini</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+          </a>
+        </li>
+        <li data-reveal="lane" style="--i:1">
+          <a href="Trello_Clone.html">
+            <span class="rows__name">Trello Clone</span>
+            <span class="rows__desc" data-i18n="more.trello">Tarayıcıda çalışan proje yönetim prototipi.</span>
+            <span class="rows__meta mono">JavaScript</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+          </a>
+        </li>
+        <li data-reveal="lane" style="--i:2">
+          <a href="https://github.com/OzdmrYsn/Django-Doc" target="_blank" rel="noopener">
+            <span class="rows__name" data-i18n="more.djangoName">Django Dökümanı</span>
+            <span class="rows__desc" data-i18n="more.django">Kurulumdan dinamik sayfalara, adım adım ders notları.</span>
+            <span class="rows__meta mono">Python · Django</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- İletişim -->
+    <section class="contact" id="iletisim" data-section="contact">
+      <h2 data-reveal data-i18n="contact.title">Birlikte bir şey inşa edelim.</h2>
+      <p class="contact__lead" data-reveal style="--i:1" data-i18n="contact.lead">Yeni projelere açığım. Bir fikriniz, yarım kalmış bir ürününüz ya da ekibinizde boş bir sandalye varsa yazın.</p>
+      <div class="mail" data-reveal style="--i:2">
+        <a class="mail__addr" href="mailto:yasinkurumsal@gmail.com">yasinkurumsal@gmail.com</a>
+        <button class="mail__copy" type="button" id="copyMail">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>
+          <span data-i18n="contact.copy">Kopyala</span>
+        </button>
+      </div>
+      <ul class="social" data-reveal style="--i:3">
+        <li><a class="link" href="https://www.linkedin.com/in/ozdmrysn/" target="_blank" rel="noopener me">LinkedIn</a></li>
+        <li><a class="link" href="https://github.com/OzdmrYsn" target="_blank" rel="noopener me">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Yasin Özdemir</span>
+    <span data-i18n="foot.note">Çerçeve yok: HTML, CSS, JavaScript.</span>
+    <a class="link" href="#ust" data-i18n="foot.top">Yukarı</a>
+  </footer>
+
+  <div class="visually-hidden" aria-live="polite" id="live"></div>
+</body>
+</html>
