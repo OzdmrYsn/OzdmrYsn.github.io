@@ -15,7 +15,9 @@
   <meta property="og:url" content="https://ozdmrysn.github.io/">
   <meta property="og:image" content="https://ozdmrysn.github.io/assets/img/yasin.jpg">
   <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -63,7 +65,7 @@
               <li><a href="#leadracrm"><i style="--c: #ffd465"></i><span>LeadraCRM</span></a></li>
               <li><a href="#bellek"><i style="--c: #ff8a3d"></i><span>Bellek</span></a></li>
               <li><a href="#guard-management"><i style="--c: #4ade80"></i><span>Guard Management</span></a></li>
-              <li><a href="#diger"><i style="--c: #b9c0bd"></i><span data-i18n="nav.more">Diğer işler</span></a></li>
+              <li><a href="#su-siralar"><i style="--c: #50e2a8"></i><span data-i18n="nav.now">Şu sıralar</span></a></li>
               <li><a href="#iletisim"><i style="--c: #ffffff"></i><span data-i18n="nav.contact">İletişim</span></a></li>
             </ul>
           </nav>
@@ -354,35 +356,33 @@
       </div>
     </section>
 
-    <!-- Diğer işler -->
-    <section class="more" id="diger" data-section="more">
-      <h2 data-reveal data-i18n="more.title">Diğer işler</h2>
-      <ul class="rows">
-        <li data-reveal="lane">
-          <a href="https://github.com/OzdmrYsn/Tarih-Ka-ifi" target="_blank" rel="noopener">
-            <span class="rows__name">Tarih Kâşifi</span>
-            <span class="rows__desc" data-i18n="more.tarih">Tarihte bugün ne oldu? Gemini bulur, sesli okur.</span>
-            <span class="rows__meta mono">React · Gemini</span>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
-          </a>
-        </li>
-        <li data-reveal="lane" style="--i:1">
-          <a href="Trello_Clone.html">
-            <span class="rows__name">Trello Clone</span>
-            <span class="rows__desc" data-i18n="more.trello">Tarayıcıda çalışan proje yönetim prototipi.</span>
-            <span class="rows__meta mono">JavaScript</span>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
-          </a>
-        </li>
-        <li data-reveal="lane" style="--i:2">
-          <a href="https://github.com/OzdmrYsn/Django-Doc" target="_blank" rel="noopener">
-            <span class="rows__name" data-i18n="more.djangoName">Django Dökümanı</span>
-            <span class="rows__desc" data-i18n="more.django">Kurulumdan dinamik sayfalara, adım adım ders notları.</span>
-            <span class="rows__meta mono">Python · Django</span>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
-          </a>
-        </li>
-      </ul>
+    <!-- Şu sıralar: GitHub'dan canlı. JS yoksa ya da GitHub yanıt vermezse yalnızca ilk cümle görünür. -->
+    <section class="now" id="su-siralar" data-section="now">
+      <div class="now__head">
+        <h2 data-reveal data-i18n="now.title">Şu sıralar</h2>
+        <p class="now__live mono" data-reveal style="--i:1"><span class="ping" aria-hidden="true"></span><span data-i18n="now.live">GitHub'dan canlı</span></p>
+      </div>
+      <div class="now__grid">
+        <div class="now__copy">
+          <p class="now__say" id="nowSay" data-reveal style="--i:1"><span data-i18n="now.fallback">Açık depolarım ve her sürümüm <a href="https://github.com/OzdmrYsn" target="_blank" rel="noopener">GitHub'da</a>.</span></p>
+          <div class="desk" id="desk" hidden>
+            <p class="now__label mono" data-i18n="now.desk">Şu an masamda</p>
+            <ul class="desk__list" id="deskList"></ul>
+          </div>
+        </div>
+        <figure class="cal" id="cal" data-reveal style="--i:2" hidden>
+          <div class="cal__head mono" id="calHead" aria-hidden="true"></div>
+          <div class="cal__grid" id="calGrid" role="img"></div>
+          <figcaption class="cal__foot mono">
+            <span class="cal__read" id="calRead" aria-hidden="true"></span>
+            <span class="cal__legend" aria-hidden="true"><span data-i18n="now.less">Az</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span data-i18n="now.more">Çok</span></span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="now__rel" id="rel" hidden>
+        <p class="now__label mono" data-i18n="now.releases">Son sürümler</p>
+        <ul class="rows" id="relList"></ul>
+      </div>
     </section>
 
     <!-- İletişim -->

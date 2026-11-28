@@ -220,7 +220,7 @@ h2 {
 .notch[data-tone="leadra"] { --tone: #ffd465; --tone-eq: #ffd465; }
 .notch[data-tone="bellek"] { --tone: #ff8a3d; --tone-eq: #ff8a3d; }
 .notch[data-tone="guard"] { --tone: #4ade80; --tone-eq: #4ade80; }
-.notch[data-tone="more"] { --tone: #b9c0bd; --tone-eq: #b9c0bd; }
+.notch[data-tone="now"] { --tone: #50e2a8; --tone-eq: #50e2a8; }
 .notch[data-tone="contact"] { --tone: #fff; --tone-eq: #fff; }
 .notch[data-tone="toast"] { --tone: #30d158; --tone-eq: #30d158; }
 
@@ -1282,12 +1282,151 @@ html.js .tile:not(.is-done) .tile__tag { opacity: 0; }
 .guard__btn:disabled { border-color: rgb(255 255 255 / 0.12); background: rgb(255 255 255 / 0.06); color: rgb(247 239 232 / 0.7); cursor: default; }
 .guard__note { margin-top: 14px; color: rgb(247 239 232 / 0.66); font-family: var(--font-mono); font-size: 0.74rem; }
 
-/* ---------- Diğer işler ---------- */
-.more {
+/* ---------- Şu sıralar ---------- */
+.now {
   max-width: calc(var(--max) + 2 * var(--gutter));
   margin-inline: auto;
   padding: clamp(72px, 10vw, 140px) var(--gutter) 0;
 }
+.now [hidden] { display: none !important; }
+.now__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.now__live { display: inline-flex; align-items: center; gap: 12px; color: var(--ink-2); }
+.now__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: start;
+  gap: clamp(40px, 6vw, 96px);
+  margin-top: clamp(32px, 4.4vw, 56px);
+}
+.now__say {
+  max-width: 21ch;
+  color: var(--ink-2);
+  font-size: clamp(1.75rem, 3.7vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+}
+.now__say b { color: var(--ink); font-weight: 800; font-stretch: 86%; }
+.now__say a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.16em;
+  transition: color 0.25s;
+}
+.now__say a:hover { color: var(--accent); }
+.now__label { margin-bottom: 14px; color: var(--ink-2); }
+
+.desk { margin-top: clamp(36px, 5vw, 64px); }
+.desk__list { display: flex; flex-wrap: wrap; gap: 10px; }
+.desk__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 18px 6px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s, transform 0.2s var(--ease-out);
+}
+.desk__item i {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+}
+.desk__when { color: var(--ink-2); font-size: 0.78rem; font-weight: 400; }
+.desk__item:hover { border-color: var(--ink); }
+.desk__item:active { transform: scale(0.97); }
+
+/* Takvim: Pazartesiden başlayan beş hafta, bu haftayla biter */
+.cal { width: 100%; max-width: 470px; justify-self: end; }
+.cal__head, .cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(5px, 0.7vw, 8px);
+}
+.cal__head { margin-bottom: 10px; color: var(--ink-2); font-size: 0.72rem; text-align: center; }
+.cal [data-l] { --lv: var(--dot); }
+.cal [data-l="1"] { --lv: color-mix(in oklch, var(--accent) 32%, var(--dot)); }
+.cal [data-l="2"] { --lv: color-mix(in oklch, var(--accent) 58%, var(--dot)); }
+.cal [data-l="3"] { --lv: color-mix(in oklch, var(--accent) 82%, var(--dot)); }
+.cal [data-l="4"] { --lv: var(--accent); }
+.cal__cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 1;
+  padding: clamp(5px, 0.7vw, 8px);
+  border-radius: clamp(7px, 1vw, 11px);
+  background: var(--lv);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: clamp(0.66rem, 1vw, 0.78rem);
+  line-height: 1;
+  transition: background-color 0.6s var(--ease-out), color 0.4s, transform 0.45s var(--ease-out);
+  transition-delay: calc(var(--n, 0) * 16ms);
+}
+.cal__cell b { font-weight: 500; }
+.cal__cell small { font-size: 0.86em; opacity: 0.8; }
+.cal__cell[data-l="3"], .cal__cell[data-l="4"] { color: var(--bg); }
+.cal__cell[data-future] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--line);
+}
+.cal__cell[data-today]::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--ink);
+  border-radius: calc(clamp(7px, 1vw, 11px) + 4px);
+  pointer-events: none;
+}
+.cal.is-filled .cal__cell:not([data-l="0"]) {
+  animation: cal-pop 0.7s var(--ease-out) both;
+  animation-delay: calc(var(--n, 0) * 16ms);
+}
+@keyframes cal-pop {
+  0% { transform: scale(0.8); }
+  55% { transform: scale(1.07); }
+  100% { transform: none; }
+}
+.cal.is-settled .cal__cell { transition-delay: 0s; }
+.cal.is-settled .cal__cell:not([data-future]):hover { transform: scale(1.08); }
+
+.cal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+}
+.cal__read { min-height: 1.3em; }
+.cal__legend { display: inline-flex; align-items: center; gap: 4px; }
+.cal__legend i { width: 11px; height: 11px; border-radius: 3px; background: var(--lv); }
+.cal__legend span:first-child { margin-right: 4px; }
+.cal__legend span:last-child { margin-left: 4px; }
+
+.now__rel { margin-top: clamp(56px, 8vw, 104px); }
+.now__rel .rows { margin-top: 0; }
+
+/* Satır listesi: son sürümler */
 .rows { margin-top: clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--line); }
 .rows a {
   display: grid;
@@ -1401,7 +1540,9 @@ html.js [data-reveal="room"].is-in { transform: none; }
   .room__grid--islo,
   .room__grid--leadra,
   .room__grid--bellek,
-  .room__grid--guard { grid-template-columns: minmax(0, 1fr); }
+  .room__grid--guard,
+  .now__grid { grid-template-columns: minmax(0, 1fr); }
+  .cal { justify-self: start; }
   .about__intro { position: static; }
   .room__grid--bellek .room__copy { order: -1; }
   .stairs { width: 72%; }

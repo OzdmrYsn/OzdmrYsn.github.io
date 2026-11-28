@@ -23,7 +23,7 @@
       locale: 'tr-TR',
       title: 'Yasin Özdemir — Full Stack Geliştirici',
       desc: 'Yasin Özdemir, full stack geliştirici. islo. (macOS), LeadraCRM (Next.js, Postgres) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.',
-      sections: { me: 'Yasin Özdemir', about: 'Hakkımda', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', more: 'Diğer işler', contact: 'İletişim' },
+      sections: { me: 'Yasin Özdemir', about: 'Hakkımda', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', now: 'Şu sıralar', contact: 'İletişim' },
       track: 'Sabah Vapuru',
       musicPlay: 'Müziği çal',
       musicPause: 'Müziği durdur',
@@ -44,6 +44,23 @@
       toLight: 'Açık tema',
       nowStatic: (v) => `islo. ${v} yayında`,
       nowLive: (v, when) => `islo. ${v} · ${when} yayınlandı`,
+      lately: {
+        say(r, d) {
+          const rel = `<b>${r} sürüm</b> yayınladım`;
+          const push = `<b>${d} gün</b> kod gönderdim`;
+          if (r && d) return `Son 30 günde ${rel}, ${push}.`;
+          return `Son 30 günde ${r ? rel : push}.`;
+        },
+        read: 'Son 5 hafta · açık depolar',
+        day(date, c, r) {
+          const parts = [];
+          if (c) parts.push(`${c} katkı`);
+          if (r) parts.push(`${r} sürüm`);
+          return `${date} · ${parts.length ? parts.join(', ') : 'sessiz'}`;
+        },
+        label: (n) => `Son beş haftanın GitHub takvimi: ${n} gün etkinlik var.`,
+        thisSite: 'Bu site',
+      },
       prompts: [
         ['@yasin', ' için ', '@acme', ' lansman görseli, 4:5'],
         ['@acme', ' bahar koleksiyonu için 9 saniyelik video'],
@@ -54,7 +71,7 @@
       locale: 'en-US',
       title: 'Yasin Özdemir — Full Stack Developer',
       desc: 'Yasin Özdemir, full stack developer. Maker of islo. (macOS), LeadraCRM (Next.js, Postgres) and Bellek (an AI creative studio).',
-      sections: { me: 'Yasin Özdemir', about: 'About', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', more: 'More work', contact: 'Contact' },
+      sections: { me: 'Yasin Özdemir', about: 'About', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', now: 'Lately', contact: 'Contact' },
       track: 'Morning Ferry',
       musicPlay: 'Play music',
       musicPause: 'Pause music',
@@ -75,6 +92,23 @@
       toLight: 'Light theme',
       nowStatic: (v) => `islo. ${v} is out`,
       nowLive: (v, when) => `islo. ${v} · released ${when}`,
+      lately: {
+        say(r, d) {
+          const rel = `shipped <b>${r} release${r === 1 ? '' : 's'}</b>`;
+          const push = `pushed code on <b>${d} day${d === 1 ? '' : 's'}</b>`;
+          if (r && d) return `In the last 30 days I ${rel} and ${push}.`;
+          return `In the last 30 days I ${r ? rel : push}.`;
+        },
+        read: 'Last 5 weeks · public repos',
+        day(date, c, r) {
+          const parts = [];
+          if (c) parts.push(`${c} contribution${c === 1 ? '' : 's'}`);
+          if (r) parts.push(`${r} release${r === 1 ? '' : 's'}`);
+          return `${date} · ${parts.length ? parts.join(', ') : 'quiet'}`;
+        },
+        label: (n) => `GitHub calendar for the last five weeks: activity on ${n} days.`,
+        thisSite: 'This site',
+      },
       prompts: [
         ['Launch visual for ', '@acme', ' with ', '@yasin', ', 4:5'],
         ['9-second video for the ', '@acme', ' spring collection'],
@@ -89,7 +123,7 @@
     'notch.navLabel': 'Sections',
     'notch.langLabel': 'Language',
     'nav.about': 'About',
-    'nav.more': 'More work',
+    'nav.now': 'Lately',
     'nav.contact': 'Contact',
     'hero.kicker': '// full stack developer',
     'hero.lead': 'I turn ideas into working products: an app that lives in the MacBook notch, a CRM for sales teams, a creative studio with a memory.',
@@ -162,11 +196,13 @@
     'guard.title': 'Steam Guard code',
     'guard.live': 'Live connection',
     'guard.note': 'Preview: codes are random.',
-    'more.title': 'More work',
-    'more.tarih': 'What happened on this day? Gemini finds it and reads it aloud.',
-    'more.trello': 'A project management prototype that runs in the browser.',
-    'more.djangoName': 'Django Notes',
-    'more.django': 'Step-by-step course notes, from setup to dynamic pages (in Turkish).',
+    'now.title': 'Lately',
+    'now.live': 'Live from GitHub',
+    'now.fallback': 'My public repos and every release are <a href="https://github.com/OzdmrYsn" target="_blank" rel="noopener">on GitHub</a>.',
+    'now.desk': 'On my desk',
+    'now.less': 'Less',
+    'now.more': 'More',
+    'now.releases': 'Latest releases',
     'contact.title': "Let's build something together.",
     'contact.lead': 'I am open to new projects. If you have an idea, a half-finished product or an empty chair on your team, write to me.',
     'contact.copy': 'Copy',
@@ -394,8 +430,9 @@
 
   /* ---------- Beliren öğeler ---------- */
   const reveals = $$('[data-reveal]');
+  let ro = null;
   if ('IntersectionObserver' in window && !reduce.matches) {
-    const ro = new IntersectionObserver(
+    ro = new IntersectionObserver(
       (entries) => entries.forEach((en) => {
         if (!en.isIntersecting) return;
         en.target.classList.add('is-in');
@@ -407,6 +444,8 @@
   } else {
     reveals.forEach((el) => el.classList.add('is-in'));
   }
+  // Sonradan eklenen öğeler (ör. GitHub'dan gelen satırlar) için
+  const watchReveal = (el) => (ro ? ro.observe(el) : el.classList.add('is-in'));
 
   /* Bir öğe görünürken çalışıp gözden çıkınca duran işler için yardımcı */
   function whileVisible(el, start, stop, threshold = 0.25) {
@@ -930,45 +969,285 @@
     });
   })();
 
-  /* ---------- islo. sürüm bilgisi: GitHub'dan canlı, olmazsa sayfadaki değer ---------- */
-  (function releases() {
-    const nowEl = $('#notchNow');
-    let data = null;
+  /* ---------- GitHub: canlı veri. Yanıt gelmezse sayfadaki değerler kalır ---------- */
+  const GH_USER = 'OzdmrYsn';
 
-    function relative(iso) {
-      const days = Math.round((new Date(iso).getTime() - Date.now()) / 86400000);
-      const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
-      if (days > -31) return rtf.format(days, 'day');
-      if (days > -365) return rtf.format(Math.round(days / 30), 'month');
-      return rtf.format(Math.round(days / 365), 'year');
+  async function gh(path) {
+    const res = await fetch(`https://api.github.com${path}`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) throw new Error(`GitHub ${res.status}`);
+    return res.json();
+  }
+
+  // Aynı oturumda yarım saat boyunca tekrar istek atma: GitHub saatte 60 istekle sınırlıyor.
+  function cached(key, load) {
+    try {
+      const c = JSON.parse(sessionStorage.getItem(key));
+      if (c && Date.now() - c.t < 30 * 60000) return Promise.resolve(c.v);
+    } catch (e) { /* yoksay */ }
+    return load().then((v) => {
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch (e) { /* yoksay */ }
+      return v;
+    });
+  }
+
+  function ago(iso) {
+    const s = (new Date(iso).getTime() - Date.now()) / 1000;
+    const a = Math.abs(s);
+    const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+    if (a < 3600) return rtf.format(Math.round(s / 60), 'minute');
+    if (a < 86400) return rtf.format(Math.round(s / 3600), 'hour');
+    if (a < 86400 * 30) return rtf.format(Math.round(s / 86400), 'day');
+    if (a < 86400 * 365) return rtf.format(Math.round(s / (86400 * 30)), 'month');
+    return rtf.format(Math.round(s / (86400 * 365)), 'year');
+  }
+
+  // Sürüm notunun ilgili dildeki ilk cümlesi; "islo. 2.6.3 ile" gibi baş kısmı atılır.
+  function summary(body, l) {
+    const text = String(body || '').replace(/\r/g, '');
+    const m = (l === 'en' ? /^##\s*English\s*$/im : /^##\s*Türkçe\s*$/im).exec(text);
+    const from = m ? text.slice(m.index + m[0].length) : text;
+    const para = from.split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !/^[#>*|-]/.test(p));
+    if (!para) return '';
+    let s = para.replace(/\s+/g, ' ').replace(/[*_`]/g, '');
+    s = s.replace(/^islo\.\s*v?\d+(?:\.\d+)*,?\s*(?:ile\s+)?/i, '');
+    const first = s.split(' ')[0];
+    if (/^[a-zçğıöşü]/.test(s) && !/[A-Z]/.test(first.slice(1))) {
+      s = s.charAt(0).toLocaleUpperCase(l === 'en' ? 'en' : 'tr') + s.slice(1);
     }
+    return s;
+  }
+
+  const isloReleases = cached('yo-islo-rel', async () => {
+    const list = await gh('/repos/OzdmrYsn/islo/releases?per_page=100');
+    if (!Array.isArray(list) || !list.length) throw new Error('sürüm yok');
+    return list.filter((r) => !r.draft).map((r, i) => ({
+      tag: String(r.tag_name).replace(/^v/, ''),
+      at: r.published_at,
+      url: r.html_url,
+      tr: i < 3 ? summary(r.body, 'tr') : '',
+      en: i < 3 ? summary(r.body, 'en') : '',
+    }));
+  });
+  isloReleases.catch(() => { /* sayfadaki değerler kalır */ });
+
+  /* islo. sürüm bilgisi: çentikte ve islo. bölümünde */
+  (function isloVersion() {
+    const nowEl = $('#notchNow');
+    let list = null;
     function paint() {
-      if (!data) { nowEl.textContent = UI[lang].nowStatic('2.6.2'); return; }
-      nowEl.textContent = UI[lang].nowLive(data.tag, relative(data.at));
-      $$('[data-islo-count]').forEach((el) => { el.textContent = String(data.count); });
-      $$('[data-islo-latest]').forEach((el) => { el.textContent = data.tag; });
+      if (!list) { nowEl.textContent = UI[lang].nowStatic('2.6.2'); return; }
+      nowEl.textContent = UI[lang].nowLive(list[0].tag, ago(list[0].at));
+      $$('[data-islo-count]').forEach((el) => { el.textContent = String(list.length); });
+      $$('[data-islo-latest]').forEach((el) => { el.textContent = list[0].tag; });
     }
     langHooks.push(paint);
+    isloReleases.then((v) => { list = v; paint(); }, () => {});
+  })();
 
-    (async () => {
-      try {
-        const cached = sessionStorage.getItem('yo-islo');
-        if (cached) data = JSON.parse(cached);
-      } catch (e) { data = null; }
-      if (!data) {
-        try {
-          const res = await fetch('https://api.github.com/repos/OzdmrYsn/islo/releases?per_page=100', {
-            headers: { Accept: 'application/vnd.github+json' },
-          });
-          if (!res.ok) return;
-          const list = await res.json();
-          if (!Array.isArray(list) || !list.length) return;
-          data = { count: list.length, tag: String(list[0].tag_name).replace(/^v/, ''), at: list[0].published_at };
-          try { sessionStorage.setItem('yo-islo', JSON.stringify(data)); } catch (e) { /* yoksay */ }
-        } catch (e) { return; }
+  /* ---------- Şu sıralar: son beş haftanın takvimi, masadaki işler, son sürümler ---------- */
+  (function lately() {
+    const sec = $('#su-siralar');
+    if (!sec) return;
+    const say = $('#nowSay');
+    const cal = $('#cal');
+    const grid = $('#calGrid');
+    const head = $('#calHead');
+    const read = $('#calRead');
+    const desk = $('#desk');
+    const deskList = $('#deskList');
+    const rel = $('#rel');
+    const relList = $('#relList');
+    const fallbackHTML = say.innerHTML;
+
+    const REPOS = {
+      islo: { name: 'islo.', href: '#islo', c: '#458cff' },
+      leadracrm: { name: 'LeadraCRM', href: '#leadracrm', c: '#ffd465' },
+      bellek: { name: 'Bellek', href: '#bellek', c: '#ff8a3d' },
+      'otp-guard-management': { name: 'Guard Management', href: '#guard-management', c: '#4ade80' },
+      'OzdmrYsn.github.io': { name: () => UI[lang].lately.thisSite, href: '#ust', c: '#50e2a8' },
+    };
+    const HIDDEN_REPOS = new Set([GH_USER]); // profil README deposu
+
+    const WEEKS = 5;
+    const keyOf = (dt) => `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const start = new Date(today);
+    start.setDate(today.getDate() - ((today.getDay() + 6) % 7) - (WEEKS - 1) * 7); // Pazartesi
+    const days = [];
+    for (let i = 0; i < WEEKS * 7; i++) {
+      const dt = new Date(start);
+      dt.setDate(start.getDate() + i);
+      days.push({ dt, key: keyOf(dt), c: 0, r: 0, future: dt > today, el: null });
+    }
+    const byKey = new Map(days.map((x) => [x.key, x]));
+
+    days.forEach((x, i) => {
+      const el = d.createElement('span');
+      el.className = 'cal__cell';
+      el.dataset.l = '0';
+      el.style.setProperty('--n', String(i));
+      if (x.future) el.dataset.future = '';
+      if (+x.dt === +today) el.dataset.today = '';
+      el.dataset.i = String(i);
+      x.el = el;
+      grid.append(el);
+    });
+
+    let stats = null; // { r, d, active }
+    let repos = null;
+    let releases = null;
+    let filled = false;
+    let inView = false;
+
+    const level = (n) => (n <= 0 ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : 4);
+    const fmt = (opts) => new Intl.DateTimeFormat(UI[lang].locale, opts);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+    function paintCal() {
+      const wd = fmt({ weekday: 'short' });
+      head.innerHTML = days.slice(0, 7).map((x) => `<span>${esc(wd.format(x.dt).replace('.', ''))}</span>`).join('');
+      const mon = fmt({ month: 'short' });
+      days.forEach((x, i) => {
+        const label = i === 0 || x.dt.getDate() === 1 ? `<small>${esc(mon.format(x.dt).replace('.', ''))}</small>` : '';
+        x.el.innerHTML = `<b>${x.dt.getDate()}</b>${label}`;
+      });
+      read.textContent = UI[lang].lately.read;
+      if (stats) grid.setAttribute('aria-label', UI[lang].lately.label(stats.active));
+    }
+
+    function fill() {
+      if (filled || !stats || !inView) return;
+      filled = true;
+      days.forEach((x) => { if (!x.future) x.el.dataset.l = String(level(x.c + x.r)); });
+      cal.classList.add('is-filled');
+      setTimeout(() => cal.classList.add('is-settled'), WEEKS * 7 * 16 + 700);
+    }
+
+    function paintText() {
+      const L = UI[lang].lately;
+      say.innerHTML = stats && (stats.r || stats.d) ? L.say(stats.r, stats.d) : fallbackHTML;
+
+      if (repos) {
+        deskList.innerHTML = repos.map((r) => {
+          const known = REPOS[r.n];
+          const name = known ? (typeof known.name === 'function' ? known.name() : known.name) : r.n;
+          const ext = known ? '' : ' target="_blank" rel="noopener"';
+          return `<li><a class="desk__item" href="${esc(known ? known.href : r.url)}"${ext}>`
+            + `<i style="--c: ${known ? known.c : '#b9c0bd'}" aria-hidden="true"></i>`
+            + `<span>${esc(name)}</span><span class="desk__when mono">${esc(ago(r.at))}</span></a></li>`;
+        }).join('');
       }
-      paint();
-    })();
+
+      if (releases) {
+        const fresh = !relList.children.length;
+        relList.innerHTML = releases.map((r, i) => `<li data-reveal="lane" style="--i:${i}"${fresh ? '' : ' class="is-in"'}>`
+          + `<a href="${esc(r.url)}" target="_blank" rel="noopener">`
+          + `<span class="rows__name">islo. ${esc(r.tag)}</span>`
+          + `<span class="rows__desc">${esc(r[lang] || r.tr)}</span>`
+          + `<span class="rows__meta mono">${esc(ago(r.at))}</span>`
+          + '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>'
+          + '</a></li>').join('');
+        if (fresh) $$('li', relList).forEach(watchReveal);
+      }
+      paintCal();
+    }
+
+    /* Takvimde gün üzerine gelince ya da dokununca alttaki satır o günü anlatır */
+    grid.addEventListener('pointerover', (e) => {
+      const el = e.target.closest('.cal__cell');
+      if (!el || !stats) return;
+      const x = days[Number(el.dataset.i)];
+      if (x.future) { read.textContent = UI[lang].lately.read; return; }
+      const date = fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(x.dt);
+      read.textContent = UI[lang].lately.day(date, x.c, x.r);
+    });
+    grid.addEventListener('pointerleave', () => { read.textContent = UI[lang].lately.read; });
+
+    async function load() {
+      const since30 = Date.now() - 30 * 86400000;
+      const cutoff = new Date(Math.min(+start, since30));
+
+      const events = cached('yo-events', async () => {
+        const all = [];
+        for (let page = 1; page <= 3; page++) {
+          const list = await gh(`/users/${GH_USER}/events/public?per_page=100&page=${page}`);
+          if (!Array.isArray(list) || !list.length) break;
+          list.forEach((e) => all.push({
+            t: e.type,
+            repo: String(e.repo && e.repo.name || '').split('/')[1] || '',
+            at: e.created_at,
+            a: e.payload && e.payload.action,
+            rt: e.payload && e.payload.ref_type,
+          }));
+          if (list.length < 100 || new Date(list[list.length - 1].created_at) < cutoff) break;
+        }
+        return all;
+      });
+      const repoList = cached('yo-repos', async () => {
+        const list = await gh(`/users/${GH_USER}/repos?per_page=100&sort=pushed`);
+        return list.filter((r) => !r.fork && !r.archived).map((r) => ({ n: r.name, at: r.pushed_at, url: r.html_url }));
+      });
+
+      const [ev, rp, rl] = await Promise.allSettled([events, repoList, isloReleases]);
+
+      if (rl.status === 'fulfilled') {
+        releases = rl.value.slice(0, 3);
+        rel.hidden = false;
+      }
+
+      if (rp.status === 'fulfilled') {
+        const twoMonths = Date.now() - 60 * 86400000;
+        repos = rp.value.filter((r) => !HIDDEN_REPOS.has(r.n) && new Date(r.at) > twoMonths).slice(0, 3);
+        desk.hidden = !repos.length;
+      }
+
+      if (ev.status === 'fulfilled') {
+        const pushDays = new Set();
+        let r30 = 0;
+        ev.value.forEach((e) => {
+          const at = new Date(e.at);
+          const day = byKey.get(keyOf(at));
+          // islo. sürümleri sürüm listesinden sayılır; olaylar listesi 300 kayıtla sınırlı.
+          const isRelease = e.t === 'ReleaseEvent' && e.a === 'published' && e.repo !== 'islo';
+          const isWork = e.t === 'PushEvent' || e.t === 'PullRequestEvent' || (e.t === 'CreateEvent' && e.rt === 'repository');
+          if (day && isRelease) day.r++;
+          if (day && isWork) day.c++;
+          if (+at >= since30) {
+            if (isRelease) r30++;
+            if (e.t === 'PushEvent') pushDays.add(keyOf(at));
+          }
+        });
+        if (rl.status === 'fulfilled') {
+          rl.value.forEach((r) => {
+            const at = new Date(r.at);
+            const day = byKey.get(keyOf(at));
+            if (day) day.r++;
+            if (+at >= since30) r30++;
+          });
+        }
+        const active = days.filter((x) => x.c + x.r > 0).length;
+        stats = { r: r30, d: pushDays.size, active };
+        cal.hidden = !active;
+      }
+
+      paintText();
+      fill();
+    }
+
+    langHooks.push(() => { if (stats || repos || releases) paintText(); });
+
+    let started = false;
+    const begin = () => { if (!started) { started = true; load().catch(() => {}); } };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries, io) => {
+        if (entries.some((en) => en.isIntersecting)) { io.disconnect(); begin(); }
+      }, { rootMargin: '900px 0px' }).observe(sec);
+      whileVisible(cal, () => { inView = true; fill(); }, () => {}, 0.35);
+    } else {
+      inView = true;
+      begin();
+    }
   })();
 
   /* ---------- Başlat ---------- */
