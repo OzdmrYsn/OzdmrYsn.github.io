@@ -159,7 +159,7 @@
     'mode.calendar': 'Calendar',
     'islo.tagline': 'Your notch finally has a job.',
     'islo.desc': 'A macOS app that turns the MacBook camera notch into music controls, a timer, a calendar and a file shelf. On displays without a notch, it draws its own.',
-    'islo.f2': '<b data-islo-count>29</b> releases, latest <b data-islo-latest>2.6.2</b>',
+    'islo.f2': '<b data-islo-count>30</b> releases, latest <b data-islo-latest>2.6.3</b>',
     'islo.f3': 'macOS 13+, Apple Silicon and Intel',
     'islo.f4': 'Signed auto-updates via Sparkle',
     'islo.site': 'Open site',
@@ -1033,12 +1033,18 @@
   /* islo. sürüm bilgisi: çentikte ve islo. bölümünde */
   (function isloVersion() {
     const nowEl = $('#notchNow');
+    // Yedek değerler HTML'den okunur; sürüm numarası tek yerde güncellenir.
+    const fallback = {
+      count: ($('[data-islo-count]') || {}).textContent || '',
+      tag: ($('[data-islo-latest]') || {}).textContent || '',
+    };
     let list = null;
     function paint() {
-      if (!list) { nowEl.textContent = UI[lang].nowStatic('2.6.2'); return; }
-      nowEl.textContent = UI[lang].nowLive(list[0].tag, ago(list[0].at));
-      $$('[data-islo-count]').forEach((el) => { el.textContent = String(list.length); });
-      $$('[data-islo-latest]').forEach((el) => { el.textContent = list[0].tag; });
+      const tag = list ? list[0].tag : fallback.tag;
+      const count = list ? String(list.length) : fallback.count;
+      nowEl.textContent = list ? UI[lang].nowLive(tag, ago(list[0].at)) : UI[lang].nowStatic(tag);
+      $$('[data-islo-count]').forEach((el) => { el.textContent = count; });
+      $$('[data-islo-latest]').forEach((el) => { el.textContent = tag; });
     }
     langHooks.push(paint);
     isloReleases.then((v) => { list = v; paint(); }, () => {});
