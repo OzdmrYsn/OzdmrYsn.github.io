@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Yasin Özdemir — Full Stack Geliştirici</title>
-  <meta name="description" content="Yasin Özdemir, full stack geliştirici. islo. (macOS), LeadraCRM (Next.js, Postgres) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.">
+  <meta name="description" content="Yasin Özdemir, full stack geliştirici. islo. ve Ferah (macOS), LeadraCRM (Next.js, Postgres) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.">
   <meta name="author" content="Yasin Özdemir">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://ozdmrysn.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Yasin Özdemir — Full Stack Geliştirici">
-  <meta property="og:description" content="Fikirleri çalışan ürünlere çeviriyorum: islo., LeadraCRM, Bellek.">
+  <meta property="og:description" content="Fikirleri çalışan ürünlere çeviriyorum: islo., Ferah, LeadraCRM, Bellek.">
   <meta property="og:url" content="https://ozdmrysn.github.io/">
   <meta property="og:image" content="https://ozdmrysn.github.io/assets/img/yasin.jpg">
   <meta name="twitter:card" content="summary">
@@ -62,6 +62,7 @@
             <ul class="notch__links">
               <li><a href="#hakkimda"><i style="--c: var(--accent-on-black)"></i><span data-i18n="nav.about">Hakkımda</span></a></li>
               <li><a href="#islo"><i style="--c: #458cff"></i><span>islo.</span></a></li>
+              <li><a href="#ferah"><i style="--c: #4fd1d9"></i><span>Ferah</span></a></li>
               <li><a href="#leadracrm"><i style="--c: #ffd465"></i><span>LeadraCRM</span></a></li>
               <li><a href="#bellek"><i style="--c: #ff8a3d"></i><span>Bellek</span></a></li>
               <li><a href="#guard-management"><i style="--c: #4ade80"></i><span>Guard Management</span></a></li>
@@ -172,7 +173,7 @@
     <!-- İşler -->
     <div class="work-head" id="isler">
       <h2 data-reveal data-i18n="work.title">Seçili işler</h2>
-      <p data-reveal style="--i:1" data-i18n="work.sub">Dört ürün, dört farklı yığın.</p>
+      <p data-reveal style="--i:1" data-i18n="work.sub">Beş ürün, web'den Mac'e.</p>
     </div>
 
     <!-- islo. -->
@@ -241,6 +242,108 @@
             <a class="pill" href="https://github.com/OzdmrYsn/islo" target="_blank" rel="noopener">GitHub</a>
           </div>
           <p class="aside" data-i18n="islo.aside">Bu sayfanın tepesindeki çentik de aynı fikir: menü orada, müzik de.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ferah -->
+    <section class="room room--ferah" id="ferah" data-section="ferah" data-reveal="room">
+      <div class="room__grid room__grid--ferah">
+        <div class="room__copy">
+          <img class="app-icon" src="assets/img/ferah-icon.png" width="256" height="256" alt="" loading="lazy">
+          <h3>Ferah</h3>
+          <p class="tagline" data-i18n="ferah.tagline">Mac'in nefes alsın.</p>
+          <p data-i18n="ferah.desc">Geliştirici ve içerik üreticisi Mac'leri için menü çubuğu uygulaması. npm, Xcode ve Premiere önbelleklerini, unutulmuş <code>node_modules</code> klasörlerini ve büyük dosyaları bulur; ne olduklarını açıklar, silme kararını size bırakır. Çalışan geliştirme sunucularını ve projelerin git durumunu da gösterir.</p>
+          <ul class="facts">
+            <li>Swift 6, SwiftUI · macOS 14+</li>
+            <li data-i18n="ferah.f2">40'tan fazla tanınan konum, “Güvenli” ve “Göz at” etiketleriyle</li>
+            <li data-i18n="ferah.f3">Kalıcı silme yok: Çöp Kutusu ve tek tıkla geri al</li>
+            <li data-i18n="ferah.f4">Hiç ağ isteği yapmaz; 58 birim testi</li>
+          </ul>
+          <div class="room__links">
+            <a class="pill pill--solid" href="https://ozdmrysn.github.io/ferah/"><span data-i18n="ferah.site">Siteyi aç</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+            <a class="pill" href="https://github.com/OzdmrYsn/ferah/releases/latest" target="_blank" rel="noopener" data-i18n="ferah.download">İndir</a>
+            <a class="pill" href="https://github.com/OzdmrYsn/ferah" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <p class="aside" data-i18n="ferah.aside">Arayüzü Türkçe. Yandaki önizleme örnek verilerle çalışır; gerçek ekranlar sitesinde.</p>
+        </div>
+
+        <div class="sweep" id="sweep" data-state="ready" role="group" aria-label="Ferah temizlik önizlemesi" data-i18n-attr="aria-label:ferah.demoLabel">
+          <div class="sweep__head">
+            <div class="sweep__dial">
+              <svg class="sweep__ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="sweep__track" cx="60" cy="60" r="50"/>
+                <circle class="sweep__used" cx="60" cy="60" r="50"/>
+                <circle class="sweep__gain" cx="60" cy="60" r="50"/>
+              </svg>
+              <p class="sweep__pct"><b id="sweepPct">%92</b><small data-i18n="ferah.full">dolu</small></p>
+            </div>
+            <div class="sweep__sum">
+              <p class="sweep__title" data-i18n="ferah.tight">Disk biraz sıkışık</p>
+              <p class="sweep__disk">Macintosh HD · 494 GB</p>
+              <p class="sweep__label" data-i18n="ferah.safe">Güvenle açılabilir</p>
+              <p class="sweep__big"><b id="sweepTotal">21,8</b> GB</p>
+            </div>
+          </div>
+
+          <ul class="sweep__list" id="sweepList">
+            <li class="sweep__row" data-size="10">
+              <label>
+                <input type="checkbox" checked>
+                <span class="sweep__box" aria-hidden="true"></span>
+                <span class="sweep__name"><span data-i18n="ferah.r1">npm önbelleği</span> <i class="sweep__tag" data-i18n="ferah.tagSafe">Güvenli</i></span>
+                <span class="sweep__size">10 GB</span>
+                <span class="sweep__desc" data-i18n="ferah.r1d">İndirilmiş paketlerin kopyaları; projeler etkilenmez.</span>
+              </label>
+            </li>
+            <li class="sweep__row" data-size="6.2">
+              <label>
+                <input type="checkbox" checked>
+                <span class="sweep__box" aria-hidden="true"></span>
+                <span class="sweep__name"><span data-i18n="ferah.r2">Adobe medya önbelleği</span> <i class="sweep__tag" data-i18n="ferah.tagSafe">Güvenli</i></span>
+                <span class="sweep__size">6,2 GB</span>
+                <span class="sweep__desc" data-i18n="ferah.r2d">Premiere ve After Effects'in önizleme dosyaları.</span>
+              </label>
+            </li>
+            <li class="sweep__row" data-size="4.4">
+              <label>
+                <input type="checkbox" checked>
+                <span class="sweep__box" aria-hidden="true"></span>
+                <span class="sweep__name"><span>Xcode DerivedData</span> <i class="sweep__tag" data-i18n="ferah.tagSafe">Güvenli</i></span>
+                <span class="sweep__size">4,4 GB</span>
+                <span class="sweep__desc" data-i18n="ferah.r3d">Xcode'un ara derleme dosyaları ve indeksleri.</span>
+              </label>
+            </li>
+            <li class="sweep__row" data-size="1.2">
+              <label>
+                <input type="checkbox" checked>
+                <span class="sweep__box" aria-hidden="true"></span>
+                <span class="sweep__name"><span data-i18n="ferah.r4">Test tarayıcıları</span> <i class="sweep__tag" data-i18n="ferah.tagSafe">Güvenli</i></span>
+                <span class="sweep__size">1,2 GB</span>
+                <span class="sweep__desc" data-i18n="ferah.r4d">Playwright ve Puppeteer'ın indirdiği tarayıcılar.</span>
+              </label>
+            </li>
+            <li class="sweep__row" data-size="6.7">
+              <label>
+                <input type="checkbox">
+                <span class="sweep__box" aria-hidden="true"></span>
+                <span class="sweep__name"><span data-i18n="ferah.r5">LM Studio modelleri</span> <i class="sweep__tag sweep__tag--look" data-i18n="ferah.tagLook">Göz at</i></span>
+                <span class="sweep__size">6,7 GB</span>
+                <span class="sweep__desc" data-i18n="ferah.r5d">İndirdiğiniz yerel dil modelleri; hangisinin gideceğini siz seçersiniz.</span>
+              </label>
+            </li>
+          </ul>
+
+          <div class="sweep__trash" id="sweepTrash" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2h9.2l.9-12.2"/></svg>
+            <p class="sweep__moved" id="sweepMoved"></p>
+            <p class="sweep__after" id="sweepAfter"></p>
+          </div>
+
+          <div class="sweep__foot">
+            <p class="sweep__sel" id="sweepSel">4 öğe seçildi · 21,8 GB</p>
+            <button class="sweep__btn" id="sweepGo" type="button">Çöp Kutusu'na taşı</button>
+          </div>
         </div>
       </div>
     </section>

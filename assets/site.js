@@ -22,8 +22,8 @@
     tr: {
       locale: 'tr-TR',
       title: 'Yasin Özdemir — Full Stack Geliştirici',
-      desc: 'Yasin Özdemir, full stack geliştirici. islo. (macOS), LeadraCRM (Next.js, Postgres) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.',
-      sections: { me: 'Yasin Özdemir', about: 'Hakkımda', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', now: 'Şu sıralar', contact: 'İletişim' },
+      desc: 'Yasin Özdemir, full stack geliştirici. islo. ve Ferah (macOS), LeadraCRM (Next.js, Postgres) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.',
+      sections: { me: 'Yasin Özdemir', about: 'Hakkımda', islo: 'islo.', ferah: 'Ferah', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', now: 'Şu sıralar', contact: 'İletişim' },
       track: 'Sabah Vapuru',
       musicPlay: 'Müziği çal',
       musicPause: 'Müziği durdur',
@@ -36,6 +36,17 @@
         waiting: 'Kod bekleniyor…',
         hides: (t) => `Kod ${t} sonra gizlenecek`,
         cool: (n) => `Yeni kod için ${n} sn`,
+      },
+      pct: (v) => `%${v}`,
+      ferah: {
+        sel: (n, gb) => `${n} öğe seçildi · ${gb} GB`,
+        none: 'Temizlenecek bir şey seçin.',
+        go: 'Çöp Kutusu\'na taşı',
+        undo: 'Geri al',
+        moved: (gb) => `${gb} GB Çöp Kutusu'nda bekliyor`,
+        after: (from, to) => `Çöp Kutusu boşalınca: ${from} → ${to} dolu`,
+        note: 'Hiçbir şey kalıcı silinmedi.',
+        restored: 'Hepsi eski yerine döndü.',
       },
       copy: 'Kopyala',
       copied: 'Kopyalandı',
@@ -70,8 +81,8 @@
     en: {
       locale: 'en-US',
       title: 'Yasin Özdemir — Full Stack Developer',
-      desc: 'Yasin Özdemir, full stack developer. Maker of islo. (macOS), LeadraCRM (Next.js, Postgres) and Bellek (an AI creative studio).',
-      sections: { me: 'Yasin Özdemir', about: 'About', islo: 'islo.', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', now: 'Lately', contact: 'Contact' },
+      desc: 'Yasin Özdemir, full stack developer. Maker of islo. and Ferah (macOS), LeadraCRM (Next.js, Postgres) and Bellek (an AI creative studio).',
+      sections: { me: 'Yasin Özdemir', about: 'About', islo: 'islo.', ferah: 'Ferah', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', now: 'Lately', contact: 'Contact' },
       track: 'Morning Ferry',
       musicPlay: 'Play music',
       musicPause: 'Pause music',
@@ -84,6 +95,17 @@
         waiting: 'Waiting for code…',
         hides: (t) => `Code hides in ${t}`,
         cool: (n) => `New code in ${n}s`,
+      },
+      pct: (v) => `${v}%`,
+      ferah: {
+        sel: (n, gb) => `${n} item${n === 1 ? '' : 's'} selected · ${gb} GB`,
+        none: 'Select something to clean.',
+        go: 'Move to Trash',
+        undo: 'Undo',
+        moved: (gb) => `${gb} GB waiting in the Trash`,
+        after: (from, to) => `Once the Trash is emptied: ${from} → ${to} full`,
+        note: 'Nothing was deleted for good.',
+        restored: 'Everything is back in place.',
       },
       copy: 'Copy',
       copied: 'Copied',
@@ -141,7 +163,7 @@
     'lane.ai': 'Tools that bring text, image and video generation into one flow.',
     'about.teach': '<strong>I also teach.</strong> I have taught Python, Django and JavaScript to eight classes. Some of my course notes are public: <a href="https://github.com/OzdmrYsn/Django-Doc" target="_blank" rel="noopener">Django notes</a>.',
     'work.title': 'Selected work',
-    'work.sub': 'Four products, four different stacks.',
+    'work.sub': 'Five products, from the web to the Mac.',
     'music.sub': 'Music generated in your browser',
     'islo.demoAlt': 'Live preview of the islo. notch cycling through music, timer, calendar and Command Echo modes',
     'mac.file': 'File',
@@ -196,6 +218,29 @@
     'guard.title': 'Steam Guard code',
     'guard.live': 'Live connection',
     'guard.note': 'Preview: codes are random.',
+    'ferah.tagline': 'Let your Mac breathe.',
+    'ferah.desc': 'A menu bar app for the Macs of developers and creators. It finds npm, Xcode and Premiere caches, forgotten <code>node_modules</code> folders and large files, explains what each one is, and leaves the decision to you. It also shows running dev servers and the git status of your projects.',
+    'ferah.f2': 'More than 40 known locations, labelled “Safe” or “Review”',
+    'ferah.f3': 'Nothing is deleted for good: the Trash and one-click undo',
+    'ferah.f4': 'Makes no network requests; 58 unit tests',
+    'ferah.site': 'Open site',
+    'ferah.download': 'Download',
+    'ferah.aside': 'The app is in Turkish. The preview here runs on sample data; real screenshots are on its site.',
+    'ferah.demoLabel': 'Ferah cleanup preview',
+    'ferah.full': 'full',
+    'ferah.tight': 'Disk is getting tight',
+    'ferah.safe': 'Safe to free',
+    'ferah.tagSafe': 'Safe',
+    'ferah.tagLook': 'Review',
+    'ferah.r1': 'npm cache',
+    'ferah.r1d': 'Copies of downloaded packages; your projects aren’t affected.',
+    'ferah.r2': 'Adobe media cache',
+    'ferah.r2d': 'Preview files from Premiere and After Effects.',
+    'ferah.r3d': 'Xcode’s intermediate build files and indexes.',
+    'ferah.r4': 'Test browsers',
+    'ferah.r4d': 'Browsers downloaded by Playwright and Puppeteer.',
+    'ferah.r5': 'LM Studio models',
+    'ferah.r5d': 'Local language models you downloaded; you pick which ones go.',
     'now.title': 'Lately',
     'now.live': 'Live from GitHub',
     'now.fallback': 'My public repos and every release are <a href="https://github.com/OzdmrYsn" target="_blank" rel="noopener">on GitHub</a>.',
@@ -934,6 +979,118 @@
     paint();
   })();
 
+  /* ---------- Ferah: temizlik önizlemesi ----------
+     Seçilenler "Çöp Kutusu'na" gider, Geri al hepsini döndürür. Disk ancak Çöp Kutusu
+     boşalınca rahatlar; halkadaki yeşil dilim bu yüzden bekleyen alanı gösterir. */
+  (function ferah() {
+    const el = $('#sweep');
+    if (!el) return;
+    const rows = $$('.sweep__row', el);
+    const boxes = rows.map((r) => $('input', r));
+    const pctEl = $('#sweepPct');
+    const totalEl = $('#sweepTotal');
+    const selEl = $('#sweepSel');
+    const btn = $('#sweepGo');
+    const trash = $('#sweepTrash');
+    const movedEl = $('#sweepMoved');
+    const afterEl = $('#sweepAfter');
+    const used = $('.sweep__used', el);
+    const gain = $('.sweep__gain', el);
+    const DISK = 494;
+    const FREE = 41;
+    const C = 2 * Math.PI * 50;
+    const STEP = reduce.matches ? 0 : 90;
+    let state = 'ready';
+    let moved = [];
+    let timers = [];
+    let shown = false;
+    const trashed = new Set(); // animasyondan bağımsız: hangi satır Çöp Kutusu'nda
+
+    const fmt = (n) => new Intl.NumberFormat(UI[lang].locale, { maximumFractionDigits: 1 }).format(n);
+    const sizeOf = (r) => Number(r.dataset.size);
+    const isSafe = (r) => !$('.sweep__tag--look', r);
+    const present = (r) => !trashed.has(r);
+    const sum = (list) => Math.round(list.reduce((t, r) => t + sizeOf(r), 0) * 10) / 10;
+    const picked = () => rows.filter((r, i) => boxes[i].checked && present(r));
+    const fullPct = (gb) => UI[lang].pct(Math.round(((DISK - FREE - gb) / DISK) * 100));
+
+    function ring(gb) {
+      if (!shown) return;
+      const u = (DISK - FREE) / DISK;
+      const g = Math.min(gb / DISK, u);
+      used.style.strokeDasharray = `${u * C} ${C}`;
+      gain.style.strokeDasharray = `${g * C} ${C}`;
+      gain.style.strokeDashoffset = `${-(u - g) * C}`;
+      gain.style.opacity = gb > 0 ? '' : '0';
+    }
+
+    function paint() {
+      const t = UI[lang].ferah;
+      const list = state === 'moved' ? moved : picked();
+      const gb = sum(list);
+      ring(gb);
+      pctEl.textContent = fullPct(0);
+      totalEl.textContent = fmt(sum(rows.filter((r) => present(r) && isSafe(r))));
+      rows.forEach((r) => { $('.sweep__size', r).textContent = `${fmt(sizeOf(r))} GB`; });
+      if (state === 'moved') {
+        movedEl.textContent = t.moved(fmt(gb));
+        afterEl.textContent = t.after(fullPct(0), fullPct(gb));
+        selEl.textContent = t.note;
+        btn.textContent = t.undo;
+        btn.disabled = false;
+      } else {
+        selEl.textContent = list.length ? t.sel(list.length, fmt(gb)) : t.none;
+        btn.textContent = t.go;
+        btn.disabled = state !== 'ready' || !list.length;
+      }
+    }
+
+    function move() {
+      const list = picked();
+      if (!list.length) return;
+      moved = list;
+      state = 'moving';
+      btn.disabled = true;
+      list.forEach((r, i) => {
+        trashed.add(r);
+        $('input', r).tabIndex = -1;
+        timers.push(setTimeout(() => r.classList.add('is-gone'), i * STEP));
+      });
+      timers.push(setTimeout(() => {
+        state = 'moved';
+        el.dataset.state = 'moved';
+        trash.setAttribute('aria-hidden', 'false');
+        paint();
+        live.textContent = UI[lang].ferah.moved(fmt(sum(moved)));
+      }, list.length * STEP + (reduce.matches ? 0 : 420)));
+    }
+
+    function undo() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      trashed.clear();
+      moved.forEach((r, i) => {
+        $('input', r).tabIndex = 0;
+        timers.push(setTimeout(() => r.classList.remove('is-gone'), i * (STEP * 0.8)));
+      });
+      moved = [];
+      state = 'ready';
+      el.dataset.state = 'ready';
+      trash.setAttribute('aria-hidden', 'true');
+      paint();
+      live.textContent = UI[lang].ferah.restored;
+    }
+
+    btn.addEventListener('click', () => {
+      if (state === 'moved') undo();
+      else if (state === 'ready') move();
+    });
+    boxes.forEach((b) => b.addEventListener('change', () => { if (state === 'ready') paint(); }));
+    langHooks.push(paint);
+    whileVisible(el, () => { if (!shown) { shown = true; paint(); } }, () => {}, 0.3);
+    paint();
+  })();
+
   /* ---------- İletişim: e-postayı kopyala ---------- */
   (function copyMail() {
     const btn = $('#copyMail');
@@ -1070,6 +1227,7 @@
       leadracrm: { name: 'LeadraCRM', href: '#leadracrm', c: '#ffd465' },
       bellek: { name: 'Bellek', href: '#bellek', c: '#ff8a3d' },
       'otp-guard-management': { name: 'Guard Management', href: '#guard-management', c: '#4ade80' },
+      ferah: { name: 'Ferah', href: '#ferah', c: '#4fd1d9' },
       'OzdmrYsn.github.io': { name: () => UI[lang].lately.thisSite, href: '#ust', c: '#50e2a8' },
     };
     const HIDDEN_REPOS = new Set([GH_USER]); // profil README deposu
