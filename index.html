@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="assets/islo-notch.css?v=1">
   <script>
     (function () {
       var d = document.documentElement;
@@ -35,7 +36,7 @@
     })();
   </script>
   <script src="assets/music.js" defer></script>
-  <script src="assets/site.js" defer></script>
+  <script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#icerik" data-i18n="skip">İçeriğe geç</a>
@@ -62,8 +63,8 @@
             <ul class="notch__links">
               <li><a href="#hakkimda"><i style="--c: var(--accent-on-black)"></i><span data-i18n="nav.about">Hakkımda</span></a></li>
               <li><a href="#islo"><i style="--c: #458cff"></i><span>islo.</span></a></li>
+              <li><a href="#leadracrm"><i style="--c: #8b5cff"></i><span>LeadraCRM</span></a></li>
               <li><a href="#ferah"><i style="--c: #4fd1d9"></i><span>Ferah</span></a></li>
-              <li><a href="#leadracrm"><i style="--c: #ffd465"></i><span>LeadraCRM</span></a></li>
               <li><a href="#bellek"><i style="--c: #ff8a3d"></i><span>Bellek</span></a></li>
               <li><a href="#guard-management"><i style="--c: #4ade80"></i><span>Guard Management</span></a></li>
               <li><a href="#su-siralar"><i style="--c: #50e2a8"></i><span data-i18n="nav.now">Şu sıralar</span></a></li>
@@ -178,47 +179,105 @@
 
     <!-- islo. -->
     <section class="room room--islo" id="islo" data-section="islo" data-reveal="room">
-      <div class="mac" id="isloDemo" role="img" aria-label="islo. çentiğinin müzik, zamanlayıcı, takvim ve Command Echo kiplerini gösteren canlı önizleme" data-i18n-attr="aria-label:islo.demoAlt">
+      <div class="mac" id="isloDemo" role="img" aria-label="islo. çentiğinin müzik, takvim, ajan, zamanlayıcı ve ses kiplerini gösteren canlı önizleme" data-i18n-attr="aria-label:islo.demoAlt">
         <div class="mac__bar" aria-hidden="true">
           <span class="mac__menu"><b>islo.</b><span data-i18n="mac.file">Dosya</span><span data-i18n="mac.edit">Düzen</span><span data-i18n="mac.view">Görünüm</span></span>
           <span class="mac__clock" id="macClock">Cum 14:32</span>
         </div>
-        <div class="dn" id="dn" data-mode="idle" aria-hidden="true">
-          <div class="dn__view dn__music" data-view="music">
-            <span class="dn__art"></span>
-            <div class="dn__meta">
-              <strong data-i18n="demo.track">Sabah Vapuru</strong>
-              <span data-i18n="demo.artist">Örnek Sanatçı</span>
-              <div class="dn__ctrl">
-                <svg viewBox="0 0 24 24"><path d="M11.5 6v12L3 12zm9 0v12L12 12z"/></svg>
-                <svg viewBox="0 0 24 24" class="is-main is-pause"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
-                <svg viewBox="0 0 24 24" class="is-main is-play"><path d="M7 4.5v15l12.5-7.5z"/></svg>
-                <svg viewBox="0 0 24 24"><path d="M12.5 6v12L21 12zm-9 0v12L12 12z"/></svg>
+        <div class="dn" id="dn" data-state="idle" data-pane="home" aria-hidden="true">
+          <svg width="0" height="0" style="position:absolute"><defs>
+            <symbol id="isl-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+            <symbol id="isl-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 13V9M10 2.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+            <symbol id="isl-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+            <symbol id="isl-sparkle" viewBox="0 0 24 24"><path d="M12 2.5l2.3 6.2 6.2 2.300-6.200 2.300L12 19.500l-2.300-6.200L3.500 11l6.200-2.300z" fill="currentColor"/></symbol>
+            <symbol id="isl-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="isl-house" viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+            <symbol id="isl-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.2" fill="currentColor"/><path d="M7.200 9.800l2.600 2.200-2.600 2.200M12.400 14.600h4.200" fill="none" stroke="#111" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="isl-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.4 15.4A1 1 0 0 0 5.3 17h13.4a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6Zm-2.6 15.5a2.6 2.6 0 0 0 5.2 0z" fill="currentColor"/></symbol>
+            <symbol id="isl-calendar" viewBox="0 0 24 24"><path d="M7 2.5v2M17 2.5v2M3.5 9h17M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19V6A1.5 1.5 0 0 1 5 4.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+            <symbol id="isl-tray" viewBox="0 0 24 24"><path d="M3 13.5 5.5 5h13L21 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19Zm0 0h5l1.5 2.5h5L16 13.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+            <symbol id="isl-clip" viewBox="0 0 24 24"><path d="M9 3.5h6v3H9z" fill="currentColor"/><path d="M8 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H16M8.5 11h7M8.5 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+            <symbol id="isl-gear" viewBox="0 0 24 24"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm8.5 4.6v-2.4l-2.3-.5a6.7 6.7 0 0 0-.7-1.6l1.3-2-1.7-1.7-2 1.3a6.7 6.7 0 0 0-1.6-.7L13 3.5h-2.4l-.5 2.3a6.7 6.7 0 0 0-1.6.7l-2-1.3-1.7 1.7 1.3 2a6.7 6.7 0 0 0-.7 1.6l-2.3.5v2.4l2.3.5c.2.6.4 1.1.7 1.6l-1.3 2 1.7 1.7 2-1.3c.5.3 1 .5 1.6.7l.5 2.3H13l.5-2.3c.6-.2 1.1-.4 1.6-.7l2 1.3 1.7-1.7-1.3-2c.3-.5.5-1 .7-1.6z" fill="currentColor"/></symbol>
+            <symbol id="isl-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="isl-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="isl-quote" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.3-9 7.4 0 2.2 1.1 4.1 2.9 5.5L5 20.5l4.4-2.3c.8.2 1.7.3 2.6.3 5 0 9-3.3 9-7.5S17 3.5 12 3.5Z" fill="currentColor"/><path d="M8.4 13.4c0-1.8.9-3 2.5-3.7l.4.9c-.8.4-1.3 1-1.3 1.7h1.3v2.4H8.4zm4.6 0c0-1.8.9-3 2.5-3.7l.4.9c-.8.4-1.3 1-1.3 1.7h1.3v2.4H13z" fill="#000" fill-opacity=".5"/></symbol>
+            <symbol id="isl-wave" viewBox="0 0 24 24"><path d="M3 10v4M7 7v10M11 3.5v17M15 7.5v9M19 5v14M22.5 10v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+            <symbol id="isl-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21m0 0-2.5-2.5M21 17l-2.5 2.5M3 17h3.5c1.7 0 3-1.4 4-3m3.5-4c1-1.6 2.3-3 4-3H21m0 0-2.5-2.5M21 7l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="isl-prev" viewBox="0 0 24 24"><path d="M11.5 6v12L3 12zm9 0v12L12 12z" fill="currentColor"/></symbol>
+            <symbol id="isl-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></symbol>
+            <symbol id="isl-next" viewBox="0 0 24 24"><path d="M12.5 6v12L21 12zm-9 0v12L12 12z" fill="currentColor"/></symbol>
+            <symbol id="isl-repeat" viewBox="0 0 24 24"><path d="M4 11V9.5A2.5 2.5 0 0 1 6.5 7H19m0 0-3-3m3 3-3 3M20 13v1.5a2.5 2.5 0 0 1-2.5 2.5H5m0 0 3 3m-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+            <symbol id="isl-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 18.5h19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+            <symbol id="isl-cloud-sun" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="4" fill="#ffcc33"/><path d="M8.5 1.8v1.6M2 8.5h1.6M3.9 3.9l1.1 1.1M13.1 3.9 12 5" stroke="#ffcc33" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 11a4.6 4.6 0 0 0-8.7 1.4A3.6 3.6 0 0 0 9.2 20h8.6a4.5 4.5 0 0 0-.3-9Z" fill="#fff"/></symbol>
+            <symbol id="isl-cup" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm12 1.5h1.5a2.5 2.5 0 0 1 0 5H16" fill="currentColor"/><path d="M3 21h15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+            <symbol id="isl-viewfinder" viewBox="0 0 24 24"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+            <symbol id="isl-moon" viewBox="0 0 24 24"><path d="M20 14.600A8.300 8.300 0 0 1 9.400 4 8.300 8.300 0 1 0 20 14.600z" fill="currentColor"/></symbol>
+          </defs></svg>
+          <span class="n-notch-lens"></span>
+          <div class="n-nl n-nl-wings"><span class="n-mini-art"></span><span class="n-wave"><i></i><i></i><i></i><i></i></span></div>
+          <div class="n-nl n-nl-countdown">
+            <span class="n-cd-ring"><svg viewBox="0 0 24 24"><circle class="n-cd-bg" cx="12" cy="12" r="9"/><circle class="n-cd-fg" id="dnRing" cx="12" cy="12" r="9"/></svg><svg class="n-cd-ico"><use href="#isl-timer"/></svg></span>
+            <span class="n-cd-time" id="dnTimer">24:59</span>
+          </div>
+          <div class="n-nl n-nl-volume"><svg class="n-nl-icon"><use href="#isl-speaker"/></svg><span id="dnVol">%42</span></div>
+          <div class="n-nl n-nl-agent">
+            <div class="n-nl-band"><span class="n-nl-app"><svg class="n-ag-lock"><use href="#isl-lock"/></svg><span data-i18n="isl.ask">Claude izin istiyor</span></span><span class="n-nl-time">islo</span></div>
+            <code class="n-ag-cmd"><b>Bash</b> npm run build</code>
+            <span class="n-ag-buttons"><span class="n-dl-open" data-i18n="isl.allow">İzin ver</span><span class="n-ag-deny" data-i18n="isl.deny">Reddet</span><span class="n-ag-term" data-i18n="isl.term">Terminalde aç</span></span>
+          </div>
+          <div class="n-nl n-nl-agentdone">
+            <span class="n-nl-lead"><span class="n-ag-done"><svg><use href="#isl-check"/></svg></span><span class="n-two"><b data-i18n="isl.done">Claude bitirdi</b><small>islo</small></span></span>
+            <span class="n-ag-buttons n-ag-open"><span class="n-dl-open" data-i18n="isl.open">Aç</span></span>
+          </div>
+          <div class="n-nl n-nl-dash">
+            <div class="n-d-nav">
+              <div class="n-d-tabs">
+                <span class="n-d-tab" data-tab="home" aria-selected="false"><svg><use href="#isl-house"/></svg><span data-i18n="isl.home">Ana</span></span><span class="n-d-tab" data-tab="agents" aria-selected="false"><svg><use href="#isl-terminal"/></svg></span><span class="n-d-tab" data-tab="notifications" aria-selected="false"><svg><use href="#isl-bell"/></svg></span><span class="n-d-tab" data-tab="calendar" aria-selected="false"><svg><use href="#isl-calendar"/></svg><span data-i18n="isl.calendar">Takvim</span></span><span class="n-d-tab" data-tab="shelf" aria-selected="false"><svg><use href="#isl-tray"/></svg></span><span class="n-d-tab" data-tab="clipboard" aria-selected="false"><svg><use href="#isl-clip"/></svg></span>
+              </div>
+              <div class="n-d-housing"></div>
+              <div class="n-d-actions"><span class="n-d-round"><svg><use href="#isl-gear"/></svg></span><span class="n-d-round"><svg><use href="#isl-chevron-up"/></svg></span></div>
+            </div>
+            <div class="n-sn-body n-pane" data-pane="home">
+              <div class="n-d-card n-d-grow n-d-media">
+                <div class="n-m-head">
+                  <span class="n-art n-lg"></span>
+                  <div class="n-m-meta">
+                    <small class="n-m-status"><span class="n-wave n-tiny"><i></i><i></i><i></i><i></i></span><span data-i18n="isl.playing">ŞİMDİ ÇALIYOR</span></small>
+                    <strong data-i18n="isl.track">Gece Yarısı Treni</strong>
+                    <span>Lofi Ensemble</span>
+                  </div>
+                  <div class="n-m-badges"><span class="n-q-btn n-sn-quote"><svg><use href="#isl-quote"/></svg></span><span class="n-src-cap"><svg><use href="#isl-wave"/></svg>Spotify</span></div>
+                </div>
+                <div class="n-m-middle"><b data-i18n="isl.lyric1">Raylar adını fısıldar</b><small data-i18n="isl.lyric2">Sabaha kadar yol bizim</small></div>
+                <div class="n-m-controls"><svg class="n-c-mode"><use href="#isl-shuffle"/></svg><svg class="n-c-skip"><use href="#isl-prev"/></svg><span class="n-c-play"><svg><use href="#isl-pause"/></svg></span><svg class="n-c-skip"><use href="#isl-next"/></svg><svg class="n-c-mode n-on"><use href="#isl-repeat"/></svg><span class="n-m-flex"></span><span class="n-out-btn"><svg><use href="#isl-laptop"/></svg></span><svg class="n-c-vol"><use href="#isl-speaker"/></svg><span class="n-thin n-vol"><i style="--p:.5"></i></span></div>
+              </div>
+              <div class="n-d-card n-d-side">
+                <div class="n-side-line"><span class="n-eyebrow-red" data-dn="wd"></span><strong data-dn="date"></strong><span class="n-clock" data-dn="time"></span><span class="n-wx"><svg><use href="#isl-cloud-sun"/></svg><b>18°</b><svg class="n-sn-more"><use href="#isl-chevron-up"/></svg></span></div>
+                <div class="n-ev"><span class="n-now-ico"><svg><use href="#isl-sparkle"/></svg></span><div><b>islo</b><small data-i18n="isl.working">Claude çalışıyor</small></div><svg class="n-ev-chev"><use href="#isl-chevron-right"/></svg></div>
+                <div class="n-ev"><span class="n-now-ico n-plain"><svg><use href="#isl-cloud-sun"/></svg></span><div><b data-i18n="isl.sky">Parçalı bulutlu</b><small data-i18n="isl.hilo">En yüksek 20° · En düşük 13°</small></div><svg class="n-ev-chev"><use href="#isl-chevron-right"/></svg></div>
+                <div class="n-qa-row"><span class="n-qa"><svg><use href="#isl-cup"/></svg></span><span class="n-qa"><svg><use href="#isl-viewfinder"/></svg></span><span class="n-qa"><svg><use href="#isl-moon"/></svg></span></div>
               </div>
             </div>
-            <span class="eq eq--lg"><i></i><i></i><i></i><i></i></span>
-            <div class="dn__time"><span>1:12</span><span class="dn__track"><i></i></span><span>-2:35</span></div>
-          </div>
-          <div class="dn__view dn__timer" data-view="timer">
-            <span class="dn__side"><svg viewBox="0 0 24 24" class="ring"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5" class="ring__run"/></svg><span data-i18n="demo.focus">Odak</span></span>
-            <span class="dn__side dn__num" id="dnTimer">24:59</span>
-          </div>
-          <div class="dn__view dn__cal" data-view="calendar">
-            <span class="dn__date"><small id="dnMonth">KAS</small><b id="dnDay">20</b></span>
-            <span class="dn__calmeta"><strong data-i18n="demo.meeting">Tasarım toplantısı</strong><span data-i18n="demo.soon">5 dk sonra</span></span>
-            <span class="dn__join" data-i18n="demo.join">Katıl</span>
-          </div>
-          <div class="dn__view dn__echo" data-view="echo">
-            <span class="dn__side"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path class="wave" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span>
-            <span class="dn__side"><span class="dn__level"><i></i></span></span>
+            <div class="n-sn-body n-pane" data-pane="calendar">
+              <div class="n-d-card n-d-summary"><span class="n-eyebrow-red" data-dn="weekday"></span><strong class="n-day-num" data-dn="day"></strong><small class="n-muted" data-dn="month"></small><span class="n-cal-time" data-dn="time"></span></div>
+              <div class="n-d-card n-d-grow">
+                <small class="n-s-label" data-i18n="isl.week">Bu hafta</small>
+                <div class="n-week" id="dnWeek"></div>
+                <div class="n-summary-pair">
+                  <div class="n-ev n-ev-purple"><i class="n-ev-bar"></i><div><b data-i18n="isl.review">Tasarım incelemesi</b><small data-i18n="isl.soon">12 dk sonra</small></div><span class="n-join" data-i18n="isl.join">Katıl</span></div>
+                  <div class="n-ev n-ev-orange"><i class="n-ev-bar"></i><div><b data-i18n="isl.dinner">Ekip yemeği</b><small>19:30 – 21:00</small></div><svg class="n-ev-chev"><use href="#isl-chevron-right"/></svg></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="modes" role="group" aria-label="Önizleme kipi" data-i18n-attr="aria-label:islo.modesLabel">
         <button type="button" data-mode="music" aria-pressed="false" data-i18n="mode.music">Müzik</button>
-        <button type="button" data-mode="timer" aria-pressed="false" data-i18n="mode.timer">Zamanlayıcı</button>
         <button type="button" data-mode="calendar" aria-pressed="false" data-i18n="mode.calendar">Takvim</button>
+        <button type="button" data-mode="agent" aria-pressed="false" data-i18n="mode.agent">Ajanlar</button>
+        <button type="button" data-mode="timer" aria-pressed="false" data-i18n="mode.timer">Zamanlayıcı</button>
         <button type="button" data-mode="echo" aria-pressed="false">Command Echo</button>
       </div>
 
@@ -244,6 +303,43 @@
           <p class="aside" data-i18n="islo.aside">Bu sayfanın tepesindeki çentik de aynı fikir: menü orada, müzik de.</p>
         </div>
       </div>
+    </section>
+
+    <!-- LeadraCRM -->
+    <section class="room room--leadra" id="leadracrm" data-section="leadra" data-reveal="room">
+      <div class="room__grid room__grid--leadra">
+        <div class="room__copy">
+          <h3 class="wordmark"><img src="assets/img/leadra-logo.svg" width="1536" height="327" alt="LeadraCRM"></h3>
+          <div class="paid" data-i18n="leadra.paid">Ücretli ürün</div>
+          <p class="tagline" data-i18n="leadra.tagline">Her mesaj bir satışa dönüşsün.</p>
+          <p data-i18n="leadra.desc">Küçük satış ekipleri için sade bir CRM. Gelen talepler tek panoda toplanır, kimin neyle ilgilendiği görünür, hangi işin nerede takıldığı raporlanır.</p>
+          <ul class="facts">
+            <li>Next.js 16, React 19, TypeScript</li>
+            <li data-i18n="leadra.f2">Postgres ve satır düzeyi güvenlik</li>
+            <li data-i18n="leadra.f3">426 uçtan uca test (Playwright, axe)</li>
+            <li data-i18n="leadra.f4">Erken sürüm: yerelde uçtan uca çalışıyor</li>
+            <li data-i18n="leadra.f5">Kullanıcı başına abonelik; kaynak kodu kapalı</li>
+          </ul>
+          <div class="room__links">
+            <a class="pill pill--solid" href="#iletisim" data-i18n="leadra.ask">Bilgi alın</a>
+          </div>
+        </div>
+        <div class="shots" id="shots">
+          <div class="modes modes--leadra" role="group" aria-label="Ekran görüntüsü" data-i18n-attr="aria-label:leadra.shotsLabel">
+            <button type="button" data-shot="pano" aria-pressed="true" data-i18n="shot.board">Pano</button>
+            <button type="button" data-shot="bugun" aria-pressed="false" data-i18n="shot.today">Bugün</button>
+            <button type="button" data-shot="raporlar" aria-pressed="false" data-i18n="shot.reports">Raporlar</button>
+          </div>
+          <div class="shots__stage">
+            <div class="shots__frame" id="shotsFrame">
+              <img class="is-active" data-shot="pano" src="assets/img/leadra-pano.png?v=2" width="1440" height="900" loading="lazy" alt="LeadraCRM satış panosu: aşama sütunları ve lead kartları" data-i18n-attr="alt:leadra.alt1">
+              <img data-shot="bugun" src="assets/img/leadra-bugun.png?v=2" width="1440" height="900" loading="lazy" alt="LeadraCRM Bugün ekranı: günün özeti, satış hattı ve görevler" data-i18n-attr="alt:leadra.alt2">
+              <img data-shot="raporlar" src="assets/img/leadra-raporlar.png?v=2" width="1440" height="900" loading="lazy" alt="LeadraCRM raporlar ekranı: lead sayıları ve kazanma oranı" data-i18n-attr="alt:leadra.alt3">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>
 
     <!-- Ferah -->
@@ -346,41 +442,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- LeadraCRM -->
-    <section class="room room--leadra" id="leadracrm" data-section="leadra" data-reveal="room">
-      <div class="room__grid room__grid--leadra">
-        <div class="room__copy">
-          <h3>LeadraCRM</h3>
-          <p class="tagline" data-i18n="leadra.tagline">Kendi başınıza kurduğunuz satış CRM'i.</p>
-          <p data-i18n="leadra.desc">Küçük satış ekipleri için. Gelen talepler tek panoda toplanır, kimin neyle ilgilendiği görünür, hangi işin nerede takıldığı raporlanır.</p>
-          <ul class="facts">
-            <li>Next.js 16, React 19, TypeScript</li>
-            <li data-i18n="leadra.f2">Postgres ve satır düzeyi güvenlik</li>
-            <li data-i18n="leadra.f3">279 uçtan uca test (Playwright, axe)</li>
-            <li data-i18n="leadra.f4">Erken sürüm: yerelde uçtan uca çalışıyor</li>
-          </ul>
-          <div class="room__links">
-            <a class="pill pill--solid" href="https://github.com/OzdmrYsn/leadracrm" target="_blank" rel="noopener"><span>GitHub</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-          </div>
-        </div>
-        <div class="shots" id="shots">
-          <div class="modes modes--leadra" role="group" aria-label="Ekran görüntüsü" data-i18n-attr="aria-label:leadra.shotsLabel">
-            <button type="button" data-shot="pano" aria-pressed="true" data-i18n="shot.board">Pano</button>
-            <button type="button" data-shot="bugun" aria-pressed="false" data-i18n="shot.today">Bugün</button>
-            <button type="button" data-shot="raporlar" aria-pressed="false" data-i18n="shot.reports">Raporlar</button>
-          </div>
-          <div class="shots__stage">
-            <div class="shots__frame" id="shotsFrame">
-              <img class="is-active" data-shot="pano" src="assets/img/leadra-pano.png" width="1440" height="900" loading="lazy" alt="LeadraCRM satış panosu: aşama sütunları ve lead kartları" data-i18n-attr="alt:leadra.alt1">
-              <img data-shot="bugun" src="assets/img/leadra-bugun.png" width="1440" height="900" loading="lazy" alt="LeadraCRM Bugün ekranı: günün özeti, satış hattı ve görevler" data-i18n-attr="alt:leadra.alt2">
-              <img data-shot="raporlar" src="assets/img/leadra-raporlar.png" width="1440" height="900" loading="lazy" alt="LeadraCRM raporlar ekranı: lead sayıları ve kazanma oranı" data-i18n-attr="alt:leadra.alt3">
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>
 
     <!-- Bellek -->

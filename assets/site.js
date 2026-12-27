@@ -165,16 +165,32 @@
     'work.title': 'Selected work',
     'work.sub': 'Five products, from the web to the Mac.',
     'music.sub': 'Music generated in your browser',
-    'islo.demoAlt': 'Live preview of the islo. notch cycling through music, timer, calendar and Command Echo modes',
+    'islo.demoAlt': 'Live preview of the islo. notch cycling through music, calendar, coding agent, timer and volume modes',
     'mac.file': 'File',
     'mac.edit': 'Edit',
     'mac.view': 'View',
     'demo.track': 'Morning Ferry',
-    'demo.artist': 'Sample Artist',
-    'demo.focus': 'Focus',
-    'demo.meeting': 'Design review',
-    'demo.soon': 'in 5 min',
-    'demo.join': 'Join',
+    'isl.ask': 'Claude asks permission',
+    'isl.allow': 'Allow',
+    'isl.deny': 'Deny',
+    'isl.term': 'Open terminal',
+    'isl.done': 'Claude finished',
+    'isl.open': 'Open',
+    'isl.home': 'Home',
+    'isl.calendar': 'Calendar',
+    'isl.playing': 'NOW PLAYING',
+    'isl.track': 'Midnight Train',
+    'isl.lyric1': 'The rails whisper your name',
+    'isl.lyric2': 'The road is ours till morning',
+    'isl.working': 'Claude is working',
+    'isl.sky': 'Partly cloudy',
+    'isl.hilo': 'High 20° · Low 13°',
+    'isl.week': 'This week',
+    'isl.review': 'Design review',
+    'isl.soon': 'in 12 min',
+    'isl.join': 'Join',
+    'isl.dinner': 'Team dinner',
+    'mode.agent': 'Agents',
     'islo.modesLabel': 'Preview mode',
     'mode.music': 'Music',
     'mode.timer': 'Timer',
@@ -187,11 +203,14 @@
     'islo.site': 'Open site',
     'islo.download': 'Download',
     'islo.aside': 'The notch at the top of this page is the same idea: the menu lives there, and so does the music.',
-    'leadra.tagline': 'The sales CRM you set up yourself.',
-    'leadra.desc': 'For small sales teams. Incoming requests land on one board, you see who is handling what, and reports show where deals get stuck.',
+    'leadra.paid': 'Paid product',
+    'leadra.ask': 'Ask about it',
+    'leadra.tagline': 'Turn every message into a sale.',
+    'leadra.desc': 'A simple CRM for small sales teams. Incoming requests land on one board, you see who is handling what, and reports show where deals get stuck.',
     'leadra.f2': 'Postgres with row-level security',
-    'leadra.f3': '279 end-to-end tests (Playwright, axe)',
+    'leadra.f3': '426 end-to-end tests (Playwright, axe)',
     'leadra.f4': 'Early release: runs end to end locally',
+    'leadra.f5': 'Per-user subscription; closed source',
     'leadra.shotsLabel': 'Screenshot',
     'shot.board': 'Board',
     'shot.today': 'Today',
@@ -621,39 +640,101 @@
     const buttons = $$('#islo .modes button');
     const clock = $('#macClock');
     const timerEl = $('#dnTimer');
-    const monthEl = $('#dnMonth');
-    const dayEl = $('#dnDay');
+    const ringEl = $('#dnRing');
+    const volEl = $('#dnVol');
+    const weekEl = $('#dnWeek');
+    const tabs = $$('.n-d-tab', dn);
     if (!dn) return;
 
-    const order = ['music', 'timer', 'calendar', 'echo'];
-    const dwell = { music: 5200, timer: 3400, calendar: 3800, echo: 3200 };
+    // Her kip, uygulamadaki gibi bir ya da birkaç duruştan geçer: [duruş, kaç ms sonra]
+    const STEPS = {
+      music: [['wings', 0], ['home', 1100]],
+      calendar: [['calendar', 0]],
+      agent: [['agent', 0], ['agentdone', 3300]],
+      timer: [['countdown', 0]],
+      echo: [['volume', 0]],
+    };
+    const order = Object.keys(STEPS);
+    const dwell = { music: 6400, calendar: 4600, agent: 5800, timer: 3400, echo: 3400 };
+    let mode = '';
+    let steps = [];
+    let volume = 42;
     let visible = false, auto = true, cycleTimer = 0, resumeTimer = 0, tick = 0;
     const t0 = Date.now();
 
-    function setMode(mode) {
-      dn.dataset.mode = mode;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    function setState(state) {
+      dn.dataset.state = state;
+      if (state === 'home' || state === 'calendar') {
+        dn.dataset.pane = state;
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === state)));
+      }
+    }
+    function paintVolume() { volEl.textContent = UI[lang].pct(volume); }
+    function setMode(next) {
+      steps.forEach(clearTimeout);
+      steps = [];
+      dn.classList.remove('is-press');
+      // Çentik zaten açıksa müzik kapanıp açılmaz, yalnız sekme değişir
+      const open = dn.dataset.state === 'home' || dn.dataset.state === 'calendar';
+      const list = next === 'music' && open ? [['home', 0]] : STEPS[next];
+      mode = next;
+      list.forEach(([state, at]) => {
+        if (at) steps.push(setTimeout(() => setState(state), at));
+        else setState(state);
+      });
+      if (next === 'agent') {
+        steps.push(setTimeout(() => dn.classList.add('is-press'), 2900));
+        steps.push(setTimeout(() => dn.classList.remove('is-press'), 3150));
+      }
+      if (next === 'echo') {
+        volume = 42;
+        paintVolume();
+        for (let i = 1; i <= 4; i++) steps.push(setTimeout(() => { volume += 6; paintVolume(); }, 500 + i * 320));
+      }
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === next)));
     }
     function schedule() {
       clearTimeout(cycleTimer);
       if (!visible || !auto || reduce.matches) return;
       cycleTimer = setTimeout(() => {
-        const i = order.indexOf(dn.dataset.mode);
-        setMode(order[(i + 1) % order.length]);
+        setMode(order[(order.indexOf(mode) + 1) % order.length]);
         schedule();
-      }, dwell[dn.dataset.mode] || 1200);
+      }, dwell[mode] || 1200);
     }
     function paintClock() {
       const now = new Date();
       const loc = UI[lang].locale;
-      clock.textContent = new Intl.DateTimeFormat(loc, { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
-        .format(now).replace(',', '');
-      monthEl.textContent = new Intl.DateTimeFormat(loc, { month: 'short' }).format(now).replace('.', '').toLocaleUpperCase(loc);
-      dayEl.textContent = String(now.getDate());
+      const f = (o) => new Intl.DateTimeFormat(loc, o).format(now);
+      const time = f({ hour: '2-digit', minute: '2-digit', hour12: false });
+      const text = {
+        time,
+        wd: f({ weekday: 'short' }).toLocaleUpperCase(loc),
+        weekday: f({ weekday: 'long' }).toLocaleUpperCase(loc),
+        date: f({ day: 'numeric', month: 'short' }),
+        day: String(now.getDate()),
+        month: f({ month: 'long', year: 'numeric' }),
+      };
+      clock.textContent = `${f({ weekday: 'short' })} ${time}`;
+      $$('[data-dn]', dn).forEach((x) => { x.textContent = text[x.dataset.dn]; });
+
+      const key = `${lang} ${now.toDateString()}`;
+      if (weekEl.dataset.key === key) return;
+      weekEl.dataset.key = key;
+      weekEl.replaceChildren(...Array.from({ length: 7 }, (_, i) => {
+        const day = new Date(now);
+        day.setDate(now.getDate() - ((now.getDay() + 6) % 7) + i);
+        const cell = d.createElement('span');
+        const num = d.createElement('b');
+        num.textContent = String(day.getDate());
+        cell.append(new Intl.DateTimeFormat(loc, { weekday: 'short' }).format(day), num);
+        if (day.toDateString() === now.toDateString()) cell.className = 'n-today';
+        return cell;
+      }));
     }
     function paintTimer() {
       const left = 1499 - (Math.floor((Date.now() - t0) / 1000) % 1500);
       timerEl.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+      ringEl.style.strokeDashoffset = String(56.55 * (1 - left / 1500));
     }
 
     buttons.forEach((b) => b.addEventListener('click', () => {
@@ -664,13 +745,14 @@
       resumeTimer = setTimeout(() => { auto = true; schedule(); }, 14000);
     }));
 
-    langHooks.push(paintClock);
+    langHooks.push(() => { paintClock(); paintVolume(); });
     paintClock();
+    paintVolume();
     paintTimer();
 
     whileVisible(mac, () => {
       visible = true;
-      if (dn.dataset.mode === 'idle') setTimeout(() => { if (visible && dn.dataset.mode === 'idle') { setMode('music'); schedule(); } }, 450);
+      if (!mode) setTimeout(() => { if (visible && !mode) { setMode('music'); schedule(); } }, 450);
       else schedule();
       clearInterval(tick);
       tick = setInterval(() => { paintTimer(); paintClock(); }, 1000);
@@ -980,8 +1062,9 @@
   })();
 
   /* ---------- Ferah: temizlik önizlemesi ----------
-     Seçilenler "Çöp Kutusu'na" gider, Geri al hepsini döndürür. Disk ancak Çöp Kutusu
-     boşalınca rahatlar; halkadaki yeşil dilim bu yüzden bekleyen alanı gösterir. */
+     Seçilenler "Çöp Kutusu'na" gider, Geri al hepsini döndürür. Yeşil dilim seçilen alanı
+     gösterir; temizleyince halka ve yüzde birlikte düşer. Disk aslında Çöp Kutusu boşalınca
+     rahatlar, alttaki satır bunu söyler. */
   (function ferah() {
     const el = $('#sweep');
     if (!el) return;
@@ -996,6 +1079,7 @@
     const afterEl = $('#sweepAfter');
     const used = $('.sweep__used', el);
     const gain = $('.sweep__gain', el);
+    const dial = $('.sweep__ring', el);
     const DISK = 494;
     const FREE = 41;
     const C = 2 * Math.PI * 50;
@@ -1012,11 +1096,34 @@
     const present = (r) => !trashed.has(r);
     const sum = (list) => Math.round(list.reduce((t, r) => t + sizeOf(r), 0) * 10) / 10;
     const picked = () => rows.filter((r, i) => boxes[i].checked && present(r));
-    const fullPct = (gb) => UI[lang].pct(Math.round(((DISK - FREE - gb) / DISK) * 100));
+    const pctOf = (gb) => ((DISK - FREE - gb) / DISK) * 100;
+    const fullPct = (gb) => UI[lang].pct(Math.round(pctOf(gb)));
+    let pctNow = pctOf(0);
+    let pctGoal = pctNow;
+    let raf = 0;
 
-    function ring(gb) {
+    // Ortadaki sayı, halkayla birlikte sayarak değişir
+    function countTo(goal) {
+      const write = () => { pctEl.textContent = UI[lang].pct(Math.round(pctNow)); };
+      if (goal === pctGoal) { write(); return; }
+      pctGoal = goal;
+      cancelAnimationFrame(raf);
+      if (reduce.matches) { pctNow = goal; write(); return; }
+      const from = pctNow;
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(Math.max((now - t0) / 1100, 0), 1);
+        pctNow = from + (goal - from) * (1 - (1 - k) ** 3);
+        write();
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }
+
+    // gb: yeşil dilim (seçilen), gone: temizlenen
+    function ring(gb, gone) {
       if (!shown) return;
-      const u = (DISK - FREE) / DISK;
+      const u = (DISK - FREE - gone) / DISK;
       const g = Math.min(gb / DISK, u);
       used.style.strokeDasharray = `${u * C} ${C}`;
       gain.style.strokeDasharray = `${g * C} ${C}`;
@@ -1026,10 +1133,12 @@
 
     function paint() {
       const t = UI[lang].ferah;
-      const list = state === 'moved' ? moved : picked();
+      const list = state === 'ready' ? picked() : moved;
       const gb = sum(list);
-      ring(gb);
-      pctEl.textContent = fullPct(0);
+      const gone = state === 'ready' ? 0 : gb;
+      dial.classList.toggle('is-draining', gone > 0);
+      ring(gb - gone, gone);
+      countTo(pctOf(gone));
       totalEl.textContent = fmt(sum(rows.filter((r) => present(r) && isSafe(r))));
       rows.forEach((r) => { $('.sweep__size', r).textContent = `${fmt(sizeOf(r))} GB`; });
       if (state === 'moved') {
@@ -1050,12 +1159,12 @@
       if (!list.length) return;
       moved = list;
       state = 'moving';
-      btn.disabled = true;
       list.forEach((r, i) => {
         trashed.add(r);
         $('input', r).tabIndex = -1;
         timers.push(setTimeout(() => r.classList.add('is-gone'), i * STEP));
       });
+      paint();
       timers.push(setTimeout(() => {
         state = 'moved';
         el.dataset.state = 'moved';
@@ -1224,7 +1333,7 @@
 
     const REPOS = {
       islo: { name: 'islo.', href: '#islo', c: '#458cff' },
-      leadracrm: { name: 'LeadraCRM', href: '#leadracrm', c: '#ffd465' },
+      leadracrm: { name: 'LeadraCRM', href: '#leadracrm', c: '#8b5cff' },
       bellek: { name: 'Bellek', href: '#bellek', c: '#ff8a3d' },
       'otp-guard-management': { name: 'Guard Management', href: '#guard-management', c: '#4ade80' },
       ferah: { name: 'Ferah', href: '#ferah', c: '#4fd1d9' },
