@@ -18,6 +18,7 @@ Tek sayfa, çerçeve yok: HTML, CSS ve JavaScript. Derleme adımı ya da bağım
 |---|---|
 | `index.html` | Sayfanın tamamı. Türkçe metinler burada durur. |
 | `assets/site.css` | Bütün stiller; açık ve koyu tema değişkenleri en üstte. |
+| `assets/islo-notch.css` | islo. önizlemesindeki çentik; ölçüler islo. deposundaki `docs/styles.css` dosyasından. |
 | `assets/site.js` | Bölüm modülleri ve İngilizce metinler (`EN` sözlüğü). |
 | `assets/music.js` | "Sabah Vapuru": Web Audio ile tarayıcıda üretilen fon müziği, ses dosyası yok. |
 | `favicon.ico`, `assets/favicon.svg`, `assets/apple-touch-icon.png` | Site simgeleri. |
