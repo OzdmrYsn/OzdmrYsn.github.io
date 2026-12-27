@@ -4,94 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#062a20">
+<meta name="theme-color" content="#000000">
 <title>Yasin Özdemir</title>
 <meta name="description" content="Yasin Özdemir, full stack geliştirici. islo., Ferah, LeadraCRM, Bellek ve Guard Management'ın geliştiricisi.">
 <link rel="icon" href="../assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script src="app.js" defer></script>
+<script type="module" src="film.js"></script>
 </head>
 <body>
-<a class="skip" href="#urunler" data-en="Skip to products">Ürünlere geç</a>
+<a class="skip" href="#islo" data-en="Skip to products">Ürünlere geç</a>
 
 <header class="top">
-  <a class="logo" href="#ust" aria-label="Yasin Özdemir, başa dön"><svg viewBox="0 0 5 6" width="25" height="30" aria-hidden="true"><path d="M0 0h1v2H0zM4 0h1v2H4zM1 2h1v1H1zM3 2h1v1H3zM2 3h1v3H2z" fill="currentColor"/></svg></a>
-  <nav>
-    <a href="#urunler" data-en="Products">Ürünler</a>
-    <a href="#hakkimda" data-en="About">Hakkımda</a>
-    <a href="#iletisim" data-en="Contact">İletişim</a>
-    <button type="button" id="lang" lang="en">English</button>
-  </nav>
+  <a href="#ust">Yasin Özdemir</a>
+  <nav><a href="#islo" data-en="Work">İşler</a><a href="#hakkimda" data-en="About">Hakkımda</a><a href="#iletisim" data-en="Contact">İletişim</a><button type="button" id="lang" lang="en">English</button></nav>
 </header>
 
 <main>
-  <section class="hero" id="ust">
-    <h1 class="sr">Yasin Özdemir</h1>
-    <canvas id="wall" aria-hidden="true"></canvas>
-    <div class="hero__foot">
-      <p class="hero__say" data-en="I design, build and ship software on my own, for the Mac and the web.">Mac ve web için yazılım tasarlıyor, geliştiriyor ve yayınlıyorum.</p>
-      <ul class="names">
-        <li><a href="#islo" data-word="ISLO.">islo.</a></li>
-        <li><a href="#ferah" data-word="FERAH">Ferah</a></li>
-        <li><a href="#leadra" data-word="LEADRA">LeadraCRM</a></li>
-        <li><a href="#bellek" data-word="BELLEK">Bellek</a></li>
-        <li><a href="#guard" data-word="GUARD">Guard Management</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="work" id="urunler">
-    <h2 class="sr" data-en="Products">Ürünler</h2>
-    <div class="stage"><canvas id="stage" aria-hidden="true"></canvas></div>
-    <div class="list">
-      <article id="islo" data-scene="islo">
-        <h3>islo.</h3>
+  <div class="film" id="ust">
+    <div class="rig" aria-hidden="true"><div class="set"><p class="name" id="name"><span>Yasin</span> <span>Özdemir</span></p><canvas id="film"></canvas></div></div>
+    <section class="shot shot--hero" id="hero">
+      <h1 class="sr">Yasin Özdemir</h1>
+      <p data-en="I design, build and ship software for the Mac and the web.">Mac ve web için yazılım tasarlıyor, geliştiriyor ve yayınlıyorum.</p>
+    </section>
+      <section class="shot" id="islo"><div class="text">
+        <h2>islo.</h2>
         <p class="lead" data-en="The MacBook notch, put to work.">MacBook'un çentiği artık çalışıyor.</p>
         <p data-en="Music, calendar, timer and files live in the notch. When Claude Code or Codex asks for permission, you answer it there too.">Müzik, takvim, zamanlayıcı ve dosyalar çentikte duruyor. Claude Code ya da Codex izin istediğinde yanıtı da oradan veriyorsunuz.</p>
         <img src="img/islo.webp" width="1560" height="488" loading="lazy" alt="islo. çentiğinin takvim sekmesi" data-en-alt="The calendar tab of the islo. notch">
         <p class="tech" data-en="Swift and AppKit. Free and open source, macOS 13 or later.">Swift ve AppKit. Ücretsiz ve açık kaynak, macOS 13 ve sonrası.</p>
         <p class="go"><a href="https://ozdmrysn.github.io/islo/" data-en="Visit islo.">islo. sitesini aç</a><a href="https://github.com/OzdmrYsn/islo/releases/latest" data-en="Download">İndir</a></p>
-      </article>
-      <article id="ferah" data-scene="ferah">
-        <h3>Ferah</h3>
+      </div></section>
+      <section class="shot" id="ferah"><div class="text">
+        <h2>Ferah</h2>
         <p class="lead" data-en="Shows what is filling your disk.">Diskinizi neyin doldurduğunu gösterir.</p>
         <p data-en="It finds developer caches, forgotten node_modules folders and large files, and explains each one. Nothing is deleted for good: it all goes to the Trash.">Geliştirici önbelleklerini, unutulmuş node_modules klasörlerini ve büyük dosyaları bulur, her birini açıklar. Hiçbir şeyi kalıcı silmez, Çöp Kutusu'na taşır.</p>
         <img src="img/ferah.webp" width="1500" height="991" loading="lazy" alt="Ferah'ın örnek verilerle özet ekranı" data-en-alt="Ferah's overview screen with sample data">
         <p class="tech" data-en="Swift 6 and SwiftUI. Free and open source, macOS 14 or later.">Swift 6 ve SwiftUI. Ücretsiz ve açık kaynak, macOS 14 ve sonrası.</p>
         <p class="go"><a href="https://ozdmrysn.github.io/ferah/" data-en="Visit Ferah">Ferah sitesini aç</a><a href="https://github.com/OzdmrYsn/ferah/releases/latest" data-en="Download">İndir</a></p>
-      </article>
-      <article id="leadra" data-scene="leadra">
-        <h3>LeadraCRM</h3>
+      </div></section>
+      <section class="shot" id="leadra"><div class="text">
+        <h2>LeadraCRM</h2>
         <p class="lead" data-en="A sales CRM you host yourself.">Kendi sunucunuza kurduğunuz satış CRM'i.</p>
         <p data-en="For small sales teams. Every request lands on one board, so you can see who is handling it and where it is stuck.">Küçük satış ekipleri için. Her talep tek panoya düşer; kimin ilgilendiği ve işin nerede takıldığı görünür.</p>
         <img src="img/leadra.webp" width="1440" height="900" loading="lazy" alt="LeadraCRM satış panosu" data-en-alt="The LeadraCRM sales board">
         <p class="tech" data-en="Next.js, React, TypeScript and Postgres. Early release.">Next.js, React, TypeScript ve Postgres. Erken sürüm.</p>
         <p class="go"><a href="https://github.com/OzdmrYsn/leadracrm" data-en="View the code">Kodu incele</a></p>
-      </article>
-      <article id="bellek" data-scene="bellek">
-        <h3>Bellek</h3>
+      </div></section>
+      <section class="shot" id="bellek"><div class="text">
+        <h2>Bellek</h2>
         <p class="lead" data-en="A creative studio that remembers.">Hatırlayan bir yaratıcı stüdyo.</p>
         <p data-en="Introduce your people and brands once. After that, mention them with @ and get images, video and copy that stay true to them.">Kişilerinizi ve markalarınızı bir kez tanıtırsınız. Sonra @ ile çağırıp onlara uygun görsel, video ve metin üretirsiniz.</p>
-        <p class="tech" data-en="React, Express and SQLite. Your data stays on your computer.">React, Express ve SQLite. Verileriniz bilgisayarınızda kalır.</p>
+        <p class="tech" data-en="React, Express and SQLite. Your data stays on your computer. The screen shown is an illustration.">React, Express ve SQLite. Verileriniz bilgisayarınızda kalır. Ekrandaki görüntü temsilidir.</p>
         <p class="go"><a href="https://github.com/OzdmrYsn/bellek" data-en="View the code">Kodu incele</a></p>
-      </article>
-      <article id="guard" data-scene="guard">
-        <h3>Guard Management</h3>
+      </div></section>
+      <section class="shot" id="guard"><div class="text">
+        <h2>Guard Management</h2>
         <p class="lead" data-en="Delivers login codes the moment they are needed.">Giriş kodunu gerektiği anda teslim eder.</p>
         <p data-en="For stores that sell shared game accounts. The customer asks for a code; the system finds or generates it and puts it on their screen within seconds.">Paylaşımlı oyun hesabı satan mağazalar için. Müşteri kodu ister, sistem bulur ya da üretir ve saniyeler içinde ekranına getirir.</p>
-        <p class="tech" data-en="React, Express and MongoDB. The source is private; the architecture is public.">React, Express ve MongoDB. Kaynak kodu özel, mimarisi açık.</p>
+        <p class="tech" data-en="React, Express and MongoDB. The source is private; the architecture is public. The screen shown is an illustration.">React, Express ve MongoDB. Kaynak kodu özel, mimarisi açık. Ekrandaki görüntü temsilidir.</p>
         <p class="go"><a href="https://github.com/OzdmrYsn/otp-guard-management" data-en="See the architecture">Mimariyi incele</a></p>
-      </article>
-    </div>
-  </section>
+      </div></section>
+  </div>
 
   <section class="me" id="hakkimda">
-    <button type="button" class="photo" id="photo" aria-pressed="false" aria-label="Fotoğrafı göster" data-en-label="Show the photo">
-      <img src="img/yasin.jpg" width="460" height="460" alt=""><canvas id="face"></canvas>
-    </button>
+    <img src="img/yasin.jpg" width="460" height="460" loading="lazy" alt="Yasin Özdemir">
     <div class="me__text">
       <h2 data-en="Hi, I'm Yasin.">Merhaba, ben Yasin.</h2>
       <p data-en="I started with Django and JavaScript. Now I pick whatever the job calls for: Swift on the Mac, Next.js in the browser, Django or Express on the server.">Django ve JavaScript ile başladım. Şimdi iş ne istiyorsa onu kullanıyorum: Mac'te Swift, tarayıcıda Next.js, sunucuda Django ya da Express.</p>
