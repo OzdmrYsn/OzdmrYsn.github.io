@@ -65,7 +65,7 @@ const type = (g, s, x, y, size, c, w = 600, a = 'left') => { g.font = `${w} ${si
 
 const art = [
   () => screen((g) => wall(g, '#e9ecf5', [[300, 1100, 1300, '#8fa4ff'], [1700, 1000, 1200, '#ffb08a'], [960, 100, 900, '#ffffff']])),
-  async () => { const i = await pic('img/islo.webp'); return screen((g) => { wall(g, '#0a2a78', [[300, 1150, 1300, '#2f7bff'], [1750, 900, 1100, '#7a4dff'], [1000, 1250, 700, '#8fd0ff']]); if (i) g.drawImage(i, X / 2 - 720, 0, 1440, 1440 * i.height / i.width); }); },
+  async () => { const i = await pic('img/islo.webp?v=2'); return screen((g) => { wall(g, '#0a2a78', [[300, 1150, 1300, '#2f7bff'], [1750, 900, 1100, '#7a4dff'], [1000, 1250, 700, '#8fd0ff']]); if (i) g.drawImage(i, X / 2 - 720, 0, 1440, 1440 * i.height / i.width); }); },
   async () => { const i = await pic('img/ferah.webp'); return screen((g) => { wall(g, '#0b5f63', [[200, 200, 1200, '#5fe0c8'], [1700, 1200, 1200, '#0a8fa8']]); g.shadowColor = '#0009'; g.shadowBlur = 80; g.shadowOffsetY = 40; if (i) { box(g, 210, 105, 1500, 991, 22, '#222'); g.shadowColor = '#0000'; g.save(); g.beginPath(); g.roundRect(210, 105, 1500, 991, 22); g.clip(); g.drawImage(i, 210, 105, 1500, 991); g.restore(); } g.shadowColor = '#0000'; }); },
   async () => { const i = await pic('img/leadra.webp'); return screen((g) => { g.fillStyle = '#0b2e33'; g.fillRect(0, 0, X, Y); if (i) g.drawImage(i, 0, 40, X, Y - 40); g.fillStyle = '#000'; g.fillRect(0, 0, X, 40); }); },
   () => screen((g) => {
