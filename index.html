@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Yasin Özdemir — Full Stack Geliştirici</title>
-  <meta name="description" content="Yasin Özdemir, full stack geliştirici. islo. ve Ferah (macOS), LeadraCRM (Next.js, Postgres) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.">
+  <meta name="description" content="Yasin Özdemir, full stack geliştirici. islo. ve Ferah (macOS), Leadra, Talendra, Firmadra (işletme programları) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.">
   <meta name="author" content="Yasin Özdemir">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://ozdmrysn.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Yasin Özdemir — Full Stack Geliştirici">
-  <meta property="og:description" content="Fikirleri çalışan ürünlere çeviriyorum: islo., Ferah, LeadraCRM, Bellek.">
+  <meta property="og:description" content="Fikirleri çalışan ürünlere çeviriyorum: islo., Ferah, Leadra, Talendra, Firmadra, Bellek.">
   <meta property="og:url" content="https://ozdmrysn.github.io/">
   <meta property="og:image" content="https://ozdmrysn.github.io/assets/img/yasin.jpg">
   <meta name="twitter:card" content="summary">
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="assets/site.css?v=3">
   <link rel="stylesheet" href="assets/islo-notch.css?v=1">
   <script>
     (function () {
@@ -36,7 +36,7 @@
     })();
   </script>
   <script src="assets/music.js" defer></script>
-  <script src="assets/site.js?v=2" defer></script>
+  <script src="assets/site.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#icerik" data-i18n="skip">İçeriğe geç</a>
@@ -63,7 +63,9 @@
             <ul class="notch__links">
               <li><a href="#hakkimda"><i style="--c: var(--accent-on-black)"></i><span data-i18n="nav.about">Hakkımda</span></a></li>
               <li><a href="#islo"><i style="--c: #458cff"></i><span>islo.</span></a></li>
-              <li><a href="#leadracrm"><i style="--c: #8b5cff"></i><span>LeadraCRM</span></a></li>
+              <li><a href="#leadracrm"><i style="--c: #8b5cff"></i><span>Leadra</span></a></li>
+              <li><a href="#talendra"><i style="--c: #e0559f"></i><span>Talendra</span></a></li>
+              <li><a href="#firmadra"><i style="--c: #ffc94d"></i><span>Firmadra</span></a></li>
               <li><a href="#ferah"><i style="--c: #4fd1d9"></i><span>Ferah</span></a></li>
               <li><a href="#bellek"><i style="--c: #ff8a3d"></i><span>Bellek</span></a></li>
               <li><a href="#guard-management"><i style="--c: #4ade80"></i><span>Guard Management</span></a></li>
@@ -174,7 +176,7 @@
     <!-- İşler -->
     <div class="work-head" id="isler">
       <h2 data-reveal data-i18n="work.title">Seçili işler</h2>
-      <p data-reveal style="--i:1" data-i18n="work.sub">Beş ürün, web'den Mac'e.</p>
+      <p data-reveal style="--i:1" data-i18n="work.sub">Yedi ürün, web'den Mac'e.</p>
     </div>
 
     <!-- islo. -->
@@ -305,41 +307,129 @@
       </div>
     </section>
 
-    <!-- LeadraCRM -->
-    <section class="room room--leadra" id="leadracrm" data-section="leadra" data-reveal="room">
-      <div class="room__grid room__grid--leadra">
-        <div class="room__copy">
-          <h3 class="wordmark"><img src="assets/img/leadra-logo.svg" width="1536" height="327" alt="LeadraCRM"></h3>
-          <div class="paid" data-i18n="leadra.paid">Ücretli ürün</div>
-          <p class="tagline" data-i18n="leadra.tagline">Her mesaj bir satışa dönüşsün.</p>
-          <p data-i18n="leadra.desc">Küçük satış ekipleri için sade bir CRM. Gelen talepler tek panoda toplanır, kimin neyle ilgilendiği görünür, hangi işin nerede takıldığı raporlanır.</p>
-          <ul class="facts">
-            <li>Next.js 16, React 19, TypeScript</li>
-            <li data-i18n="leadra.f2">Postgres ve satır düzeyi güvenlik</li>
-            <li data-i18n="leadra.f3">426 uçtan uca test (Playwright, axe)</li>
-            <li data-i18n="leadra.f4">Erken sürüm: yerelde uçtan uca çalışıyor</li>
-            <li data-i18n="leadra.f5">Kullanıcı başına abonelik; kaynak kodu kapalı</li>
-          </ul>
-          <div class="room__links">
-            <a class="pill pill--solid" href="#iletisim" data-i18n="leadra.ask">Bilgi alın</a>
-          </div>
-        </div>
-        <div class="shots" id="shots">
-          <div class="modes modes--leadra" role="group" aria-label="Ekran görüntüsü" data-i18n-attr="aria-label:leadra.shotsLabel">
-            <button type="button" data-shot="pano" aria-pressed="true" data-i18n="shot.board">Pano</button>
-            <button type="button" data-shot="bugun" aria-pressed="false" data-i18n="shot.today">Bugün</button>
-            <button type="button" data-shot="raporlar" aria-pressed="false" data-i18n="shot.reports">Raporlar</button>
-          </div>
-          <div class="shots__stage">
-            <div class="shots__frame" id="shotsFrame">
-              <img class="is-active" data-shot="pano" src="assets/img/leadra-pano.png?v=2" width="1440" height="900" loading="lazy" alt="LeadraCRM satış panosu: aşama sütunları ve lead kartları" data-i18n-attr="alt:leadra.alt1">
-              <img data-shot="bugun" src="assets/img/leadra-bugun.png?v=2" width="1440" height="900" loading="lazy" alt="LeadraCRM Bugün ekranı: günün özeti, satış hattı ve görevler" data-i18n-attr="alt:leadra.alt2">
-              <img data-shot="raporlar" src="assets/img/leadra-raporlar.png?v=2" width="1440" height="900" loading="lazy" alt="LeadraCRM raporlar ekranı: lead sayıları ve kazanma oranı" data-i18n-attr="alt:leadra.alt3">
-            </div>
-          </div>
+    <!-- Leadra, Talendra, Firmadra: tek bölümde üç panel. Geniş ekranda biri açık durur, dar ekranda alt alta dizilirler. -->
+    <section class="room room--dra" id="isletme" data-reveal="room">
+      <div class="dra-head" data-section="dra">
+        <h3 data-i18n="dra.title">Bir işletmeye üç program.</h3>
+        <div class="dra-head__text">
+          <p data-i18n="dra.sub">Leadra satışa, Talendra personele, Firmadra faturaya ve stoğa bakar. Aynı ailedendirler, ekranları birbirine benzer; isteyen yalnız birini kullanır.</p>
+          <div class="paid" data-i18n="dra.paid">Üçü de ücretli ürün</div>
+          <p class="dra-head__note" data-i18n="dra.note">Erken sürüm, kaynak kodu kapalı. Next.js, TypeScript ve PostgreSQL ile yazıldı.</p>
         </div>
       </div>
-      <div class="stairs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="dras" id="dras">
+        <article class="dra dra--leadra is-open" id="leadracrm" data-section="leadra">
+          <button class="dra__tab" type="button" aria-expanded="true" aria-controls="leadra-ic">
+            <span class="dra__name"><b>Leadra</b> <span data-i18n="leadra.role">Satış</span></span>
+            <svg class="dra__mark" viewBox="112 330 330 327" aria-hidden="true"><path d="M112 391C112 310 234 310 234 391L234 535C234 558 250 575 274 575L441 575L384 656L182 656C143 656 112 624 112 585Z" fill="#fff"/><path d="M264 475C264 385 398 385 398 475C398 565 264 565 264 475Z" fill="#00dfc1"/></svg>
+          </button>
+          <div class="dra__body" id="leadra-ic" tabindex="-1">
+            <div class="dra__copy">
+              <div>
+                <h4><img src="assets/img/leadra-logo.svg" width="1536" height="327" alt="Leadra"></h4>
+                <p class="dra__tagline" data-i18n="leadra.tagline">Her mesaj bir satışa dönüşsün.</p>
+              </div>
+              <p class="dra__desc" data-i18n="leadra.desc">Küçük satış ekipleri için sade bir CRM. Gelen talepler tek panoda toplanır, kimin neyle ilgilendiği görünür, hangi işin nerede takıldığı raporlanır.</p>
+            </div>
+            <div class="dra__row">
+              <div class="modes" role="group" aria-label="Ekran görüntüsü" data-i18n-attr="aria-label:dra.shots">
+                <button type="button" data-shot="pano" aria-pressed="true" data-i18n="leadra.s1">Pano</button>
+                <button type="button" data-shot="bugun" aria-pressed="false" data-i18n="leadra.s2">Bugün</button>
+                <button type="button" data-shot="lead" aria-pressed="false" data-i18n="leadra.s3">Lead kartı</button>
+              </div>
+              <a class="pill pill--solid" href="#iletisim" data-i18n="dra.ask">Bilgi alın</a>
+            </div>
+            <div class="dra__stage">
+              <div class="dra__shot is-active" data-shot="pano">
+                <img class="dra__desk" src="assets/img/leadra-pano.webp" width="1920" height="1200" loading="lazy" alt="Leadra satış panosu: aşama sütunları ve lead kartları" data-i18n-attr="alt:leadra.alt1">
+                <img class="dra__phone" src="assets/img/leadra-pano-tel.webp" width="660" height="1428" loading="lazy" alt="Leadra satış panosu: aşama sütunları ve lead kartları" data-i18n-attr="alt:leadra.alt1">
+              </div>
+              <div class="dra__shot" data-shot="bugun">
+                <img class="dra__desk" src="assets/img/leadra-bugun.webp" width="1920" height="1200" loading="lazy" alt="Leadra Bugün ekranı: günün özeti, satış hattı ve görevler" data-i18n-attr="alt:leadra.alt2">
+                <img class="dra__phone" src="assets/img/leadra-bugun-tel.webp" width="660" height="1428" loading="lazy" alt="Leadra Bugün ekranı: günün özeti, satış hattı ve görevler" data-i18n-attr="alt:leadra.alt2">
+              </div>
+              <div class="dra__shot" data-shot="lead">
+                <img class="dra__desk" src="assets/img/leadra-lead.webp" width="1920" height="1200" loading="lazy" alt="Leadra lead kartı: aşama, ürünler ve müşteriyle yazışma" data-i18n-attr="alt:leadra.alt3">
+                <img class="dra__phone" src="assets/img/leadra-lead-tel.webp" width="660" height="1428" loading="lazy" alt="Leadra lead kartı: aşama, ürünler ve müşteriyle yazışma" data-i18n-attr="alt:leadra.alt3">
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="dra dra--talendra" id="talendra" data-section="talendra">
+          <button class="dra__tab" type="button" aria-expanded="false" aria-controls="talendra-ic">
+            <span class="dra__name"><b>Talendra</b> <span data-i18n="talendra.role">Personel</span></span>
+            <svg class="dra__mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 1H22.5a4 4 0 0 1 0 8H17a3 3 0 0 0-3 3V23a4 4 0 0 1-8 0V10a1 1 0 0 0-1-1a4 4 0 0 1 0-8z" fill="#fff"/><circle cx="21.2" cy="16.8" r="4.5" fill="#ffb08a"/></svg>
+          </button>
+          <div class="dra__body" id="talendra-ic" tabindex="-1">
+            <div class="dra__copy">
+              <div>
+                <h4><img src="assets/img/talendra-logo.svg" width="1451" height="312" alt="Talendra"></h4>
+                <p class="dra__tagline" data-i18n="talendra.tagline">Çalışan ister, yöneticisi onaylar, puantaja işlenir.</p>
+              </div>
+              <p class="dra__desc" data-i18n="talendra.desc">Küçük ve orta ölçekli işletmeler için İK programı. İzin, puantaj, masraf, zimmet ve işe alım tek yerde durur; ay sonunda mali müşavire verilecek Excel hazırdır.</p>
+            </div>
+            <div class="dra__row">
+              <div class="modes" role="group" aria-label="Ekran görüntüsü" data-i18n-attr="aria-label:dra.shots">
+                <button type="button" data-shot="bugun" aria-pressed="true" data-i18n="talendra.s1">Bugün</button>
+                <button type="button" data-shot="izin" aria-pressed="false" data-i18n="talendra.s2">İzin</button>
+                <button type="button" data-shot="puantaj" aria-pressed="false" data-i18n="talendra.s3">Puantaj</button>
+              </div>
+              <a class="pill pill--solid" href="#iletisim" data-i18n="dra.ask">Bilgi alın</a>
+            </div>
+            <div class="dra__stage">
+              <div class="dra__shot is-active" data-shot="bugun">
+                <img class="dra__desk" src="assets/img/talendra-bugun.webp" width="1920" height="1200" loading="lazy" alt="Talendra Bugün ekranı: kalan izin, onay bekleyenler ve duyurular" data-i18n-attr="alt:talendra.alt1">
+                <img class="dra__phone" src="assets/img/talendra-bugun-tel.webp" width="660" height="1428" loading="lazy" alt="Talendra Bugün ekranı: kalan izin, onay bekleyenler ve duyurular" data-i18n-attr="alt:talendra.alt1">
+              </div>
+              <div class="dra__shot" data-shot="izin">
+                <img class="dra__desk" src="assets/img/talendra-izin.webp" width="1920" height="1200" loading="lazy" alt="Talendra izin takvimi ve telefonda izin isteme penceresi" data-i18n-attr="alt:talendra.alt2">
+                <img class="dra__phone" src="assets/img/talendra-izin-tel.webp" width="660" height="1428" loading="lazy" alt="Talendra izin takvimi ve telefonda izin isteme penceresi" data-i18n-attr="alt:talendra.alt2">
+              </div>
+              <div class="dra__shot" data-shot="puantaj">
+                <img class="dra__desk" src="assets/img/talendra-puantaj.webp" width="1920" height="1200" loading="lazy" alt="Talendra aylık puantaj ızgarası ve telefonda onay bekleyen izin" data-i18n-attr="alt:talendra.alt3">
+                <img class="dra__phone" src="assets/img/talendra-puantaj-tel.webp" width="660" height="1428" loading="lazy" alt="Talendra aylık puantaj ızgarası ve telefonda onay bekleyen izin" data-i18n-attr="alt:talendra.alt3">
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="dra dra--firmadra" id="firmadra" data-section="firmadra">
+          <button class="dra__tab" type="button" aria-expanded="false" aria-controls="firmadra-ic">
+            <span class="dra__name"><b>Firmadra</b> <span data-i18n="firmadra.role">Fatura ve stok</span></span>
+            <svg class="dra__mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 7a6 6 0 0 1 6-6h14a4 4 0 0 1 0 8h-9a3 3 0 0 0-3 3v11a4 4 0 0 1-8 0z" fill="#fff"/><circle cx="18" cy="16.5" r="4.5" fill="#ffc94d"/></svg>
+          </button>
+          <div class="dra__body" id="firmadra-ic" tabindex="-1">
+            <div class="dra__copy">
+              <div>
+                <h4><img src="assets/img/firmadra-logo.svg" width="1456" height="312" alt="Firmadra"></h4>
+                <p class="dra__tagline" data-i18n="firmadra.tagline">Fatura kesin, gerisi işlensin.</p>
+              </div>
+              <p class="dra__desc" data-i18n="firmadra.desc">Toptan ve ticaret firmaları için ERP. Fatura kesilince mal stoktan düşer, tutar müşterinin hesabına yazılır; tahsilat girilince para kasaya geçer.</p>
+            </div>
+            <div class="dra__row">
+              <div class="modes" role="group" aria-label="Ekran görüntüsü" data-i18n-attr="aria-label:dra.shots">
+                <button type="button" data-shot="bugun" aria-pressed="true" data-i18n="firmadra.s1">Bugün</button>
+                <button type="button" data-shot="hizli-satis" aria-pressed="false" data-i18n="firmadra.s2">Hızlı satış</button>
+                <button type="button" data-shot="cari" aria-pressed="false" data-i18n="firmadra.s3">Müşteri hesabı</button>
+              </div>
+              <a class="pill pill--solid" href="#iletisim" data-i18n="dra.ask">Bilgi alın</a>
+            </div>
+            <div class="dra__stage">
+              <div class="dra__shot is-active" data-shot="bugun">
+                <img class="dra__desk" src="assets/img/firmadra-bugun.webp" width="1920" height="1200" loading="lazy" alt="Firmadra Bugün ekranı: haftanın satışı, tahsilat ve vadesi geçenler" data-i18n-attr="alt:firmadra.alt1">
+                <img class="dra__phone" src="assets/img/firmadra-bugun-tel.webp" width="660" height="1428" loading="lazy" alt="Firmadra Bugün ekranı: haftanın satışı, tahsilat ve vadesi geçenler" data-i18n-attr="alt:firmadra.alt1">
+              </div>
+              <div class="dra__shot" data-shot="hizli-satis">
+                <img class="dra__desk" src="assets/img/firmadra-hizli-satis.webp" width="1920" height="1200" loading="lazy" alt="Firmadra hızlı satış ekranı: okutulan ürünler, ödenecek tutar ve ödeme düğmeleri" data-i18n-attr="alt:firmadra.alt2">
+                <img class="dra__phone" src="assets/img/firmadra-hizli-satis-tel.webp" width="660" height="1428" loading="lazy" alt="Firmadra hızlı satış ekranı: okutulan ürünler, ödenecek tutar ve ödeme düğmeleri" data-i18n-attr="alt:firmadra.alt2">
+              </div>
+              <div class="dra__shot" data-shot="cari">
+                <img class="dra__desk" src="assets/img/firmadra-cari.webp" width="1920" height="1200" loading="lazy" alt="Firmadra müşteri kartı: bakiye, risk limiti ve hesap ekstresi" data-i18n-attr="alt:firmadra.alt3">
+                <img class="dra__phone" src="assets/img/firmadra-cari-tel.webp" width="660" height="1428" loading="lazy" alt="Firmadra müşteri kartı: bakiye, risk limiti ve hesap ekstresi" data-i18n-attr="alt:firmadra.alt3">
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- Ferah -->

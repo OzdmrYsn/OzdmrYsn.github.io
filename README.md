@@ -8,7 +8,7 @@ Tek sayfa, çerçeve yok: HTML, CSS ve JavaScript. Derleme adımı ya da bağım
 
 - **Çentik:** Sayfanın gezinmesi, islo. uygulamasının fikrinden. Menü, müzik, dil (TR/EN) ve tema burada.
 - **Hakkımda:** Web, backend, macOS ve yapay zekâ başlıkları.
-- **Seçili işler:** islo., LeadraCRM, Bellek ve Guard Management; her birinin sayfa içinde çalışan bir önizlemesi var.
+- **Seçili işler:** islo., Leadra, Talendra, Firmadra, Ferah, Bellek ve Guard Management. Leadra, Talendra ve Firmadra tek bölümde üç açılır panel hâlinde, gerçek ekran görüntüleriyle durur; öbürlerinin sayfa içinde çalışan bir önizlemesi var.
 - **Şu sıralar:** GitHub'dan canlı okunan son beş haftalık takvim, en son çalışılan depolar ve islo.'nun son sürümleri.
 - **İletişim**
 
@@ -22,7 +22,7 @@ Tek sayfa, çerçeve yok: HTML, CSS ve JavaScript. Derleme adımı ya da bağım
 | `assets/site.js` | Bölüm modülleri ve İngilizce metinler (`EN` sözlüğü). |
 | `assets/music.js` | "Sabah Vapuru": Web Audio ile tarayıcıda üretilen fon müziği, ses dosyası yok. |
 | `favicon.ico`, `assets/favicon.svg`, `assets/apple-touch-icon.png` | Site simgeleri. |
-| `assets/img/` | Fotoğraf, islo. simgesi ve LeadraCRM ekran görüntüleri. |
+| `assets/img/` | Fotoğraf, uygulama simgeleri; Leadra, Talendra ve Firmadra logoları ile ekran görüntüleri (`-tel` ile bitenler telefon). |
 | `Trello_Clone.html`, `script.js`, `style.css` | Eski bir deneme; sitede bağlantısı yok. |
 
 ## GitHub verisi
