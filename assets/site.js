@@ -22,8 +22,8 @@
     tr: {
       locale: 'tr-TR',
       title: 'Yasin Özdemir — Full Stack Geliştirici',
-      desc: 'Yasin Özdemir, full stack geliştirici. islo. ve Ferah (macOS), LeadraCRM (Next.js, Postgres) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.',
-      sections: { me: 'Yasin Özdemir', about: 'Hakkımda', islo: 'islo.', ferah: 'Ferah', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', now: 'Şu sıralar', contact: 'İletişim' },
+      desc: 'Yasin Özdemir, full stack geliştirici. islo. ve Ferah (macOS), Leadra, Talendra, Firmadra (işletme programları) ve Bellek (yapay zekâ stüdyosu) projelerinin geliştiricisi.',
+      sections: { me: 'Yasin Özdemir', about: 'Hakkımda', islo: 'islo.', ferah: 'Ferah', dra: 'Üç program', leadra: 'Leadra', talendra: 'Talendra', firmadra: 'Firmadra', bellek: 'Bellek', guard: 'Guard Management', now: 'Şu sıralar', contact: 'İletişim' },
       track: 'Sabah Vapuru',
       musicPlay: 'Müziği çal',
       musicPause: 'Müziği durdur',
@@ -81,8 +81,8 @@
     en: {
       locale: 'en-US',
       title: 'Yasin Özdemir — Full Stack Developer',
-      desc: 'Yasin Özdemir, full stack developer. Maker of islo. and Ferah (macOS), LeadraCRM (Next.js, Postgres) and Bellek (an AI creative studio).',
-      sections: { me: 'Yasin Özdemir', about: 'About', islo: 'islo.', ferah: 'Ferah', leadra: 'LeadraCRM', bellek: 'Bellek', guard: 'Guard Management', now: 'Lately', contact: 'Contact' },
+      desc: 'Yasin Özdemir, full stack developer. Maker of islo. and Ferah (macOS), Leadra, Talendra, Firmadra (business software) and Bellek (an AI creative studio).',
+      sections: { me: 'Yasin Özdemir', about: 'About', islo: 'islo.', ferah: 'Ferah', dra: 'Three programs', leadra: 'Leadra', talendra: 'Talendra', firmadra: 'Firmadra', bellek: 'Bellek', guard: 'Guard Management', now: 'Lately', contact: 'Contact' },
       track: 'Morning Ferry',
       musicPlay: 'Play music',
       musicPause: 'Pause music',
@@ -163,7 +163,7 @@
     'lane.ai': 'Tools that bring text, image and video generation into one flow.',
     'about.teach': '<strong>I also teach.</strong> I have taught Python, Django and JavaScript to eight classes. Some of my course notes are public: <a href="https://github.com/OzdmrYsn/Django-Doc" target="_blank" rel="noopener">Django notes</a>.',
     'work.title': 'Selected work',
-    'work.sub': 'Five products, from the web to the Mac.',
+    'work.sub': 'Seven products, from the web to the Mac.',
     'music.sub': 'Music generated in your browser',
     'islo.demoAlt': 'Live preview of the islo. notch cycling through music, calendar, coding agent, timer and volume modes',
     'mac.file': 'File',
@@ -203,21 +203,39 @@
     'islo.site': 'Open site',
     'islo.download': 'Download',
     'islo.aside': 'The notch at the top of this page is the same idea: the menu lives there, and so does the music.',
-    'leadra.paid': 'Paid product',
-    'leadra.ask': 'Ask about it',
+    'dra.title': 'Three programs for one business.',
+    'dra.sub': 'Leadra looks after sales, Talendra after people, Firmadra after invoices and stock. They belong to one family and look alike; you can also use just one of them.',
+    'dra.paid': 'All three are paid products',
+    'dra.note': 'Early versions, closed source. Built with Next.js, TypeScript and PostgreSQL.',
+    'dra.ask': 'Ask about it',
+    'dra.shots': 'Screenshot',
+    'leadra.role': 'Sales',
     'leadra.tagline': 'Turn every message into a sale.',
     'leadra.desc': 'A simple CRM for small sales teams. Incoming requests land on one board, you see who is handling what, and reports show where deals get stuck.',
-    'leadra.f2': 'Postgres with row-level security',
-    'leadra.f3': '426 end-to-end tests (Playwright, axe)',
-    'leadra.f4': 'Early release: runs end to end locally',
-    'leadra.f5': 'Per-user subscription; closed source',
-    'leadra.shotsLabel': 'Screenshot',
-    'shot.board': 'Board',
-    'shot.today': 'Today',
-    'shot.reports': 'Reports',
-    'leadra.alt1': 'LeadraCRM sales board: stage columns and lead cards (interface in Turkish)',
-    'leadra.alt2': "LeadraCRM Today screen: the day's summary, pipeline and tasks (interface in Turkish)",
-    'leadra.alt3': 'LeadraCRM reports screen: lead counts and win rate (interface in Turkish)',
+    'leadra.s1': 'Board',
+    'leadra.alt1': 'Leadra sales board: stage columns and lead cards (interface in Turkish)',
+    'leadra.s2': 'Today',
+    'leadra.alt2': 'Leadra Today screen: the day\'s summary, pipeline and tasks (interface in Turkish)',
+    'leadra.s3': 'Lead card',
+    'leadra.alt3': 'Leadra lead card: stage, products and the conversation with the customer (interface in Turkish)',
+    'talendra.role': 'People',
+    'talendra.tagline': 'Staff ask, managers approve, the timesheet fills in.',
+    'talendra.desc': 'An HR program for small and medium businesses. Leave, timesheets, expenses, equipment and hiring sit in one place, and the Excel file for the accountant is ready at month end.',
+    'talendra.s1': 'Today',
+    'talendra.alt1': 'Talendra Today screen: leave balance, pending approvals and announcements (interface in Turkish)',
+    'talendra.s2': 'Leave',
+    'talendra.alt2': 'Talendra leave calendar, and the leave request form on a phone (interface in Turkish)',
+    'talendra.s3': 'Timesheet',
+    'talendra.alt3': 'Talendra monthly timesheet grid, and a pending leave approval on a phone (interface in Turkish)',
+    'firmadra.role': 'Invoices and stock',
+    'firmadra.tagline': 'Issue the invoice, the rest is recorded.',
+    'firmadra.desc': 'An ERP for wholesale and trading companies. An invoice takes the goods out of stock and goes on the customer\'s account; once payment is entered, the money shows up in the till.',
+    'firmadra.s1': 'Today',
+    'firmadra.alt1': 'Firmadra Today screen: the week\'s sales, payments and overdue accounts (interface in Turkish)',
+    'firmadra.s2': 'Quick sale',
+    'firmadra.alt2': 'Firmadra quick sale screen: scanned items, amount due and payment buttons (interface in Turkish)',
+    'firmadra.s3': 'Customer account',
+    'firmadra.alt3': 'Firmadra customer card: balance, credit limit and account statement (interface in Turkish)',
     'bellek.demoAlt': 'Bellek preview: producing an image, a video and copy by calling people and brands with @',
     'tile.image': 'image · 4:5',
     'tile.video': 'video · 9 s',
@@ -364,6 +382,7 @@
     if (!toasting) swapLabel(UI[lang].sections[section], section);
   }
 
+  const wideDras = matchMedia('(min-width: 961px)');
   function setSection(key) {
     if (!UI.tr.sections[key] || key === section) return;
     section = key;
@@ -470,7 +489,11 @@
   /* Hangi bölümdeyiz: ekranın ortasından geçen bölüm çentiğe yazılır */
   if ('IntersectionObserver' in window) {
     const so = new IntersectionObserver(
-      (entries) => entries.forEach((en) => { if (en.isIntersecting) setSection(en.target.dataset.section); }),
+      (entries) => entries.forEach((en) => {
+        // Üç panel yan yanayken yalnız açık olan sayılır.
+        const closed = wideDras.matches && en.target.matches('.dra:not(.is-open)');
+        if (en.isIntersecting && !closed) setSection(en.target.dataset.section);
+      }),
       { rootMargin: '-42% 0px -56% 0px' }
     );
     $$('[data-section]').forEach((s) => so.observe(s));
@@ -763,39 +786,63 @@
     }, 0.4);
   })();
 
-  /* ---------- LeadraCRM: ekran görüntüleri ---------- */
-  (function leadra() {
-    const frame = $('#shotsFrame');
-    const stage = $('.shots__stage');
-    const buttons = $$('.modes--leadra button');
-    if (!frame) return;
+  /* ---------- Leadra, Talendra, Firmadra: açılan paneller ve ekran görüntüleri ---------- */
+  (function dras() {
+    const list = $('#dras');
+    if (!list) return;
+    const panels = $$('.dra', list);
+    const parts = (p) => ({ tab: $('.dra__tab', p), body: $('.dra__body', p) });
 
-    buttons.forEach((b) => b.addEventListener('click', () => {
-      const cur = $('img.is-active', frame);
-      const next = $(`img[data-shot="${b.dataset.shot}"]`, frame);
-      if (!next || cur === next) return;
-      $$('img', frame).forEach((img) => img.classList.remove('was-active'));
-      cur.classList.remove('is-active');
-      cur.classList.add('was-active');
-      next.classList.add('is-active');
-      frame.classList.remove('is-swapping');
-      void frame.offsetWidth;
-      frame.classList.add('is-swapping');
-      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    }));
+    // Dar ekranda bütün paneller açıktır; kapalı panelin içi yalnız geniş ekranda devre dışı kalır.
+    function sync() {
+      panels.forEach((p) => {
+        const open = p.classList.contains('is-open');
+        const { tab, body } = parts(p);
+        tab.setAttribute('aria-expanded', String(open));
+        body.inert = wideDras.matches && !open;
+      });
+    }
+    function open(panel) {
+      if (!panel.classList.contains('is-open')) {
+        panels.forEach((p) => p.classList.toggle('is-open', p === panel));
+        sync();
+      }
+      if (wideDras.matches) setSection(panel.dataset.section);
+    }
 
-    stage.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || reduce.matches) return;
-      const r = stage.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      frame.style.setProperty('--ry', `${(x * 5).toFixed(2)}deg`);
-      frame.style.setProperty('--rx', `${(-y * 4).toFixed(2)}deg`);
+    panels.forEach((p) => {
+      const { tab, body } = parts(p);
+      tab.addEventListener('click', () => {
+        open(p);
+        body.focus({ preventScroll: true });
+      });
+
+      const buttons = $$('.modes button', p);
+      const shots = $$('.dra__shot', p);
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        const cur = shots.find((s) => s.classList.contains('is-active'));
+        const next = shots.find((s) => s.dataset.shot === b.dataset.shot);
+        if (!next || cur === next) return;
+        shots.forEach((s) => s.classList.remove('was-active', 'is-entering'));
+        cur.classList.replace('is-active', 'was-active');
+        next.classList.add('is-active', 'is-entering');
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      }));
     });
-    stage.addEventListener('pointerleave', () => {
-      frame.style.setProperty('--rx', '0deg');
-      frame.style.setProperty('--ry', '0deg');
+
+    // Menüden ya da adresten gelen #talendra, ilgili paneli açar.
+    const fromHash = (hash) => {
+      const p = panels.find((x) => `#${x.id}` === hash);
+      if (p) open(p);
+    };
+    d.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a) fromHash(a.getAttribute('href'));
     });
+    addEventListener('hashchange', () => fromHash(location.hash));
+    wideDras.addEventListener('change', sync);
+    sync();
+    if (panels.some((x) => `#${x.id}` === location.hash)) fromHash(location.hash);
   })();
 
   /* ---------- Bellek: yazılan istek, beliren çıktılar ---------- */
@@ -1333,7 +1380,9 @@
 
     const REPOS = {
       islo: { name: 'islo.', href: '#islo', c: '#458cff' },
-      leadracrm: { name: 'LeadraCRM', href: '#leadracrm', c: '#8b5cff' },
+      leadracrm: { name: 'Leadra', href: '#leadracrm', c: '#8b5cff' },
+      talendra: { name: 'Talendra', href: '#talendra', c: '#e0559f' },
+      firmadra: { name: 'Firmadra', href: '#firmadra', c: '#ffc94d' },
       bellek: { name: 'Bellek', href: '#bellek', c: '#ff8a3d' },
       'otp-guard-management': { name: 'Guard Management', href: '#guard-management', c: '#4ade80' },
       ferah: { name: 'Ferah', href: '#ferah', c: '#4fd1d9' },
